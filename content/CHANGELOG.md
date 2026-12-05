@@ -2,6 +2,15 @@
 
 All notable changes to FileMayor will be documented in this file.
 
+## [4.3.1] — 2026-12-05
+
+### 🔒 Security
+- **Electron 40.8.0 → 43.8.12** — the 40.x line is EOL; its last patch was 1 July, before two `<webview>` sandbox-escape and Windows top-level sandbox CVEs disclosed on 29 October. 43 is the smallest supported-major upgrade and has full API compatibility with our use.
+- **tar ^7.5.11 → 7.5.23 pinned** — DoS via oversized header. Used by the auto-updater when unpacking downloads; a hostile update server could stall the app.
+- **@modelcontextprotocol/sdk ^1.0.4 → 1.32.2** — MCP server session isolation CVE.
+
+This clears every critical and high Dependabot alert from what ships to users (production and the MCP package). Remaining alerts are all in build tooling that users never run.
+
 ## [4.3.0] — 2026-10-29
 
 ### 📂 File by SOP — FileMayor's purpose, finally working
