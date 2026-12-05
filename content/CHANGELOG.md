@@ -2,6 +2,26 @@
 
 All notable changes to FileMayor will be documented in this file.
 
+## [4.3.0] — 2026-10-29
+
+### 📂 File by SOP — FileMayor's purpose, finally working
+Give FileMayor your organization's filing procedure (PDF, Word or text) and a folder. It reads the SOP, looks at **every** file — its name, where it sits and its date — and proposes where each one belongs *under your SOP*, quoting the rule it applied. You review the full before→after list, untick anything you disagree with, and file. One click undoes the whole run.
+- **Your contents stay yours:** by default only file names, folders and dates go to the AI. Tick **Read inside documents** (CLI: `--read-contents`) to also send a short excerpt of each document — much better at telling an invoice from a contract. With a local AI (Ollama), contents never leave your computer either way.
+- **Conservative by design:** if the SOP doesn't cover a file, or FileMayor can't tell (e.g. which client), the file stays where it is. Unsure placements are shown but left unticked.
+- **Safe by construction:** every AI proposal is re-checked before anything moves — it must stay inside the folder, keep its file type, never overwrite, and never split a project folder.
+- **Desktop:** "File by SOP" is now the first screen. The sidebar is down from ten items to six; the rest are one ⌘K away.
+- **CLI:** `filemayor file ~/Downloads --sop filing-sop.pdf` shows the plan; add `--apply` to file exactly what you reviewed.
+
+### 🧹 Undo no longer leaves empty folders behind
+Undo now removes the folders a move had to create — only those, only when empty. Folders that existed before, and folders you've since put files into, are never touched. (Previously every undo left an empty folder tree — "it just creates folders".)
+
+### 📄 Reading real documents
+- **PDF:** text extraction rewritten. PDFs exported from Word, LibreOffice, browsers and invoicing tools store text as glyph codes inside compressed streams; FileMayor now decodes them. These came back empty before.
+- **Word (.docx):** now actually read. The old reader searched the compressed file as plain text and found nothing.
+
+### 🔌 AI
+- The FileMayor AI service can now run on Claude. AI features need the service's key configured; with your own key (Settings) they work regardless.
+
 ## [4.2.1] — 2026-07-30
 
 ### ✨ Ambient background
