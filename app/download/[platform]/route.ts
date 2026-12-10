@@ -22,7 +22,11 @@
 import { NextResponse } from 'next/server';
 
 export const runtime = 'edge';
-export const revalidate = 600; // re-fetch release metadata every 10 minutes
+// A redirect route must not be cached. Even a 10-minute cache can pin the
+// route to a stale release for days when the page is quiet, which is exactly
+// how /download/* served v4.0.14 for months after 4.3.1 shipped.
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 type Asset = {
   name: string;
@@ -80,6 +84,14 @@ const aliasFor = (platform: string): keyof typeof PLATFORM_MATCHERS | null => {
   return null;
 };
 
+// Every response from this route gets no-store on it — a CDN that
+// caches a redirect to one release pins the download to that version.
+function redirect(url: string): NextResponse {
+  const r = NextResponse.redirect(url, 302);
+  r.headers.set('Cache-Control', 'no-store, max-age=0, must-revalidate');
+  return r;
+}
+
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ platform: string }> },
@@ -88,7 +100,7 @@ export async function GET(
   const key = aliasFor(platform);
 
   if (!key) {
-    return NextResponse.redirect(RELEASES_UI, 302);
+    return redirect(RELEASES_UI);
   }
 
   let release: Release | null = null;
@@ -98,7 +110,7 @@ export async function GET(
         'User-Agent': 'filemayor-landing',
         Accept: 'application/vnd.github+json',
       },
-      next: { revalidate: 600 },
+      cache: 'no-store',
     });
     if (res.ok) {
       release = (await res.json()) as Release;
@@ -108,7 +120,7 @@ export async function GET(
   }
 
   if (!release || !release.assets?.length) {
-    return NextResponse.redirect(RELEASES_UI, 302);
+    return redirect(RELEASES_UI);
   }
 
   const matcher = PLATFORM_MATCHERS[key];
@@ -121,8 +133,8 @@ export async function GET(
   }
 
   if (!best) {
-    return NextResponse.redirect(RELEASES_UI, 302);
+    return redirect(RELEASES_UI);
   }
 
-  return NextResponse.redirect(best.url, 302);
+  return redirect(best.url);
 }
