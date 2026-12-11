@@ -2,6 +2,18 @@
 
 All notable changes to FileMayor will be documented in this file.
 
+## [4.3.2] — 2026-12-11
+
+### 🔧 Diagnostics
+Up to 4.3.1 every main-process error was swallowed by a silent catch, so when something went wrong the user had nothing to send and I had nothing to debug. This release adds a real logger:
+
+- **main.log in the app's user-data folder** gets every IPC call, every failure, every uncaught exception, every renderer error. Rotates at 2 MB; keeps the previous one as main.log.1.
+- **Settings → About → "Show logs"** opens that folder, so you don't need to hunt for the path.
+- **F12 / Ctrl+Shift+I** opens DevTools for seeing renderer errors live.
+- Renderer-side `window.onerror`, `unhandledrejection` and `console.error` are mirrored to main.log so a view crash is visible in one place.
+
+No other behaviour changes. If 4.3.2 misbehaves the same way 4.3.1 did on your machine, main.log will finally show us why.
+
 ## [4.3.1] — 2026-12-05
 
 ### 🔒 Security
