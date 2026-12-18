@@ -72,8 +72,7 @@ lib/
 ├── site.ts             Single source of truth for site metadata, version, pricing
 └── utils.ts            cn() helper
 public/
-├── favicon.png
-├── filemayor-logo-dark.png
+├── logo-512.png
 ├── robots.txt          (legacy — superseded by app/robots.ts on build)
 └── sitemap.xml         (legacy — superseded by app/sitemap.ts on build)
 ```
