@@ -30,7 +30,7 @@ export default async function OpenGraphImage() {
           display: 'flex',
           flexDirection: 'column',
           background: 'linear-gradient(135deg, #0d0b0a 0%, #14100d 60%, #1a140e 100%)',
-          padding: '72px 80px',
+          padding: '56px 80px 64px',
           color: '#fafaf8',
           position: 'relative',
         }}
@@ -50,7 +50,19 @@ export default async function OpenGraphImage() {
 
         {/* Top row — wordmark + version */}
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+            {/* The mark — same three lines as the favicon */}
+            <div
+              style={{
+                width: 40, height: 40, borderRadius: 9, background: '#0d0b0a',
+                border: '1px solid rgba(212,175,55,0.3)',
+                display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: 5,
+              }}
+            >
+              <div style={{ width: 22, height: 3, background: '#d4af37', borderRadius: 2 }} />
+              <div style={{ width: 12, height: 3, background: '#d4af37', borderRadius: 2 }} />
+              <div style={{ width: 22, height: 3, background: '#d4af37', borderRadius: 2 }} />
+            </div>
             <span style={{ fontFamily: 'serif', fontSize: 44, letterSpacing: '-0.02em' }}>
               {site.name}
             </span>
@@ -77,7 +89,7 @@ export default async function OpenGraphImage() {
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
           <h1
             style={{
-              fontFamily: 'serif', fontSize: 116, lineHeight: 1.02,
+              fontFamily: 'serif', fontSize: 92, lineHeight: 1.04,
               letterSpacing: '-0.03em', fontWeight: 400, margin: 0, maxWidth: 1000,
               display: 'flex', flexWrap: 'wrap', gap: '0 26px',
             }}
@@ -87,7 +99,7 @@ export default async function OpenGraphImage() {
           </h1>
           <p
             style={{
-              marginTop: 30, fontFamily: 'sans-serif', fontSize: 27,
+              marginTop: 24, fontFamily: 'sans-serif', fontSize: 26,
               lineHeight: 1.45, color: '#a8a59e', maxWidth: 760,
             }}
           >

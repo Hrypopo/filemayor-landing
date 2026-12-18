@@ -16,7 +16,7 @@ const organizationSchema = {
   url: site.url,
   logo: {
     '@type': 'ImageObject',
-    url: `${site.url}/filemayor-logo-dark.png`,
+    url: `${site.url}/logo-512.png`,
     width: 512,
     height: 512,
   },

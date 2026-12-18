@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { site } from '@/lib/site';
 import { ThemeToggle } from './ThemeToggle';
+import { Mark } from './Mark';
 
 const links = [
   { href: '/why', label: 'Why' },
@@ -16,7 +17,8 @@ export function Nav() {
       className="sticky top-0 z-50 border-b border-border bg-bg/85 backdrop-blur-md backdrop-saturate-150"
     >
       <div className="container-prose flex h-14 items-center justify-between gap-6">
-        <Link href="/" className="group inline-flex items-baseline gap-2">
+        <Link href="/" className="group inline-flex items-center gap-2">
+          <Mark size={22} className="shrink-0" />
           <span className="font-display text-[20px] tracking-tight text-text">
             {site.name}
           </span>
