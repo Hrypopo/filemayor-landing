@@ -8,10 +8,8 @@ import { site } from '@/lib/site';
  */
 
 const stats: [string, string][] = [
-  [`${Math.round(site.metrics.npmInstalls / 1000)}k+`, 'npm installs'],
-  [`${site.metrics.testsPassing}`, 'tests passing'],
-  [`${site.metrics.runtimeVulns}`, 'runtime vulns'],
   [`${site.metrics.securityLayers}`, 'safety layers'],
+  [`${site.metrics.locales}`, 'locales'],
 ];
 
 export function HeroProof() {

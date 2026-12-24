@@ -84,8 +84,8 @@ export default function Post() {
       <H3>Step 3 — apply</H3>
       <Pre>$ filemayor apply</Pre>
       <P>
-        Only now does FileMayor act. And when it does, every change is tracked, every
-        operation is reversible, the system remains observable.
+        Only now does FileMayor act. And when it does, changes are tracked, operations
+        are journaled for undo, and the system remains observable.
       </P>
 
       <H2>Planning vs execution</H2>
@@ -102,7 +102,7 @@ export default function Post() {
       <H2>Psychological safety</H2>
       <P>
         There is a subtle effect here. When you know that nothing happens without your
-        approval, every step is visible, and every action can be undone, you are more
+        approval, every step is visible, and actions are designed to be undoable, you are more
         willing to run the tool on important directories, experiment with strategies, and
         trust the system over time.
       </P>

@@ -19,7 +19,7 @@ const faqSchema = {
       name: 'Is FileMayor better than CleanMyMac X?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'They solve different problems. CleanMyMac X removes system junk, app remnants, and macOS clutter. FileMayor organises your working folders — Downloads, project directories, media libraries — with AI-planned bulk operations and a full undo journal. Most people benefit from both, not one or the other.',
+        text: 'They solve different problems. CleanMyMac X removes system junk, app remnants, and macOS clutter. FileMayor organises your working folders — Downloads, project directories, media libraries — with AI-planned bulk operations and an undo journal. Most people benefit from both, not one or the other.',
       },
     },
     {
@@ -62,9 +62,9 @@ const matrix = [
   { row: 'Pricing', fm: 'Free', cmm: '$39.95/yr or $9.99/mo (MacPaw)' },
   { row: 'Primary function', fm: 'Filesystem organisation, bulk ops, AI planning', cmm: 'System junk removal, app uninstaller, malware scan' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', cmm: '✗' },
-  { row: 'Rollback', fm: '✓ Full session journal · undo --all', cmm: '✗ No undo for cleaned files' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --all', cmm: '✗ No undo for cleaned files' },
   { row: 'File organisation', fm: '✓ Sort, move, rename, dedupe at scale', cmm: '△ Limited — focuses on system files, not user folders' },
-  { row: 'CLI access', fm: '✓ 15 commands, --json everywhere', cmm: '✗' },
+  { row: 'CLI access', fm: '✓ 15 commands, --json on many', cmm: '✗' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', cmm: '✗' },
   { row: 'Safety architecture', fm: 'Chevza Doctrine — 6-layer hardened runtime', cmm: 'Standard app sandboxing' },
   { row: 'Telemetry', fm: '✓ None', cmm: 'Usage analytics (opt-out available)' },
@@ -115,7 +115,7 @@ export default function VsCleanMyMac() {
               They sound similar — both touch your files. They are not the same tool.
               CleanMyMac is excellent at one thing: removing system junk and app remnants.
               FileMayor is a different shape entirely: it organises your working filesystem,
-              plans moves with AI, and provides a full undo journal for every operation.
+              plans moves with AI, and provides an undo journal for its operations.
               Most people who use one end up using both.
             </p>
           </div>
@@ -179,7 +179,7 @@ export default function VsCleanMyMac() {
               a plan. A media library that spans three drives. These are not CleanMyMac
               problems — they are FileMayor problems. FileMayor scans the structure,
               explains what it finds, proposes a cure, and applies it only after you
-              approve, with every move journaled so undo is always one command away.
+              approve, with moves journaled so undo is usually one command away.
             </p>
             <p className="mt-4 text-[16.5px] leading-relaxed text-text-2">
               Add the fact that FileMayor runs on Windows and Linux and exposes a full
@@ -204,7 +204,7 @@ export default function VsCleanMyMac() {
             <ul className="mt-8 space-y-4">
               {[
                 'No guesswork — FileMayor explains every proposed change before touching a file.',
-                'Any mistake is undoable — the full session journal means undo --all is always available.',
+                'Mistakes are usually undoable — the session journal lets undo --all reverse moves.',
                 'Works where you work — macOS, Windows, Linux, and inside your AI assistant via MCP.',
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-[15.5px] text-text-2">

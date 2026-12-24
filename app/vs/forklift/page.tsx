@@ -43,7 +43,7 @@ const faqSchema = {
       name: 'What is the difference between FileMayor and ForkLift?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'ForkLift is a manual tool: you drive every move with two panes and your mouse or keyboard. FileMayor is an automated one: you describe intent, it generates a plan, you approve, and it executes thousands of operations in a single reversible session. ForkLift moves files where you point; FileMayor decides where they should go and does it for you.',
+        text: 'ForkLift is a manual tool: you drive every move with two panes and your mouse or keyboard. FileMayor is an automated one: you describe intent, it generates a plan, you approve, and it executes thousands of operations in a single journaled session. ForkLift moves files where you point; FileMayor decides where they should go and does it for you.',
       },
     },
   ],
@@ -55,10 +55,10 @@ const matrix = [
   { row: 'Primary function', fm: 'AI-planned bulk organisation + rollback', fl: 'Dual-pane file manager + remote client' },
   { row: 'Bulk organisation', fm: '✓ Thousands of files, AI-curated', fl: '△ Manual — you drive every move' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', fl: '✗' },
-  { row: 'Rollback', fm: '✓ Full session journal · undo --all', fl: '✗' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --all', fl: '✗' },
   { row: 'Remote connections', fm: '✗ Local / mounted only', fl: '✓ SFTP, WebDAV, S3, cloud mounts' },
   { row: 'Duplicate detection', fm: '✓ Content-hash deduplication', fl: '△ Has a dedicated dupe finder' },
-  { row: 'CLI access', fm: '✓ 15 commands, --json everywhere', fl: '✗' },
+  { row: 'CLI access', fm: '✓ 15 commands, --json on many', fl: '✗' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', fl: '✗' },
   { row: 'Best for', fm: 'Organising and curating folders at scale, safely', fl: 'Manual file management and remote transfers' },
 ];
@@ -100,7 +100,7 @@ export default function VsForkLift() {
               ForkLift is a polished dual-pane file manager with first-class remote support —
               SFTP, S3, WebDAV, cloud mounts. It is built for people who move files manually
               and connect to servers. FileMayor is built for the opposite: it decides how a
-              folder should be organised, plans it with AI, and applies it with a full undo.
+              folder should be organised, plans it with AI, and applies it with a journaled undo.
               One is a manual cockpit; the other is an autopilot.
             </p>
           </div>
@@ -162,7 +162,7 @@ export default function VsForkLift() {
               thousands of files by hand, even with two panes and good keyboard shortcuts,
               is hours of work. FileMayor collapses that into one command: it diagnoses the
               folder, proposes a structured plan, and executes it once you approve, with
-              every operation journaled.
+              operations journaled.
             </p>
             <p className="mt-4 text-[16.5px] leading-relaxed text-text-2">
               And it runs on Windows and Linux, exposes a full CLI, and integrates with AI
@@ -185,7 +185,7 @@ export default function VsForkLift() {
             <ul className="mt-8 space-y-4">
               {[
                 'Describe the goal once — FileMayor plans the whole reorganisation, no manual dragging.',
-                'Every operation is reversible — ForkLift has no session-level undo for batched moves.',
+                'Operations are journaled for undo — ForkLift has no session-level undo for batched moves.',
                 'Cross-platform and scriptable — the same workflow on macOS, Windows, and Linux.',
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-[15.5px] text-text-2">
@@ -247,7 +247,7 @@ export default function VsForkLift() {
             <div className="section-label">The short answer</div>
             <p className="mt-6 text-[16.5px] leading-relaxed text-text-2">
               ForkLift for manual management and remote transfers. FileMayor for automated,
-              reversible bulk organisation. Many people keep both.
+              journaled bulk organisation. Many people keep both.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/download" className="btn btn-primary">

@@ -87,9 +87,9 @@ export default function Post() {
 
       <H3>4. Halt</H3>
       <P>
-        The Halt layer treats the journal as durable state. Every move writes its intent
-        to disk before the move happens, and writes its completion after. Forced shutdown
-        mid-operation always rolls back cleanly. There is no half-applied state.
+        The Halt layer treats the journal as durable state. Moves are designed to write
+        their intent to disk before the move happens, and their completion after, so a forced
+        shutdown mid-operation can be rolled back. In the current beta this is not guaranteed.
       </P>
 
       <H3>5. Architect</H3>

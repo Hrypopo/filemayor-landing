@@ -33,7 +33,6 @@ const facts = [
   ['Platforms', 'macOS · Windows · Linux'],
   ['Distribution', 'Direct download · npm'],
   ['License model', 'Free — open to everyone, no subscription'],
-  ['npm downloads', site.metrics.npmInstalls.toLocaleString() + '+'],
   ['Security layers', String(site.metrics.securityLayers)],
 ];
 
@@ -94,22 +93,22 @@ export default function PressPage() {
               <div className="rounded-xl border border-border bg-surface p-6">
                 <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">One sentence</p>
                 <blockquote className="text-[17px] leading-relaxed text-text">
-                  FileMayor is an AI-powered filesystem organiser that scans your folders, proposes a plain-English reorganisation plan, and executes it with a full undo if you change your mind.
+                  FileMayor is an AI-powered filesystem organiser that scans your folders, proposes a plain-English reorganisation plan, and executes it with a journaled undo if you change your mind.
                 </blockquote>
               </div>
 
               <div className="rounded-xl border border-border bg-surface p-6">
                 <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">Short paragraph (100 words)</p>
                 <blockquote className="text-[15.5px] leading-relaxed text-text-2">
-                  FileMayor is a command-bar filesystem organiser built for people who have given up on staying tidy. Point it at a folder — your Downloads, your Desktop, a project root full of naming accidents — and it diagnoses what's there, proposes a reorganisation in plain English, and executes it with a single undo if you regret anything. It works on Mac, Windows, and Linux; runs entirely local so no file ever leaves the machine; and connects to Claude, Cursor, and other AI tools via the Model Context Protocol. Free for everyone — no subscription required.
+                  FileMayor is a command-bar filesystem organiser built for people who have given up on staying tidy. Point it at a folder — your Downloads, your Desktop, a project root full of naming accidents — and it diagnoses what's there, proposes a reorganisation in plain English, and executes it with a journaled undo if you regret anything. It works on Mac, Windows, and Linux; files stay on your machine (AI planning sends file names and paths, not contents); and connects to Claude, Cursor, and other AI tools via the Model Context Protocol. Free for everyone — no subscription required.
                 </blockquote>
               </div>
 
               <div className="rounded-xl border border-border bg-surface p-6">
                 <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">Extended (200 words)</p>
                 <blockquote className="text-[15.5px] leading-relaxed text-text-2">
-                  FileMayor is an AI-powered filesystem tool that turns the vague intention of "I should clean this up" into a concrete, reversible action. Users describe what they want in plain English — "organise my downloads by project", "archive anything older than a year", "deduplicate this folder" — and the software scans the target directory, reasons over its structure, and proposes a reorganisation plan. Nothing moves until the user approves.<br /><br />
-                  The execution engine is built on the Chevza Doctrine, a six-layer security architecture that enforces workspace scope, inspects every batch for destructive patterns, and journals every operation so a single command can reverse an entire session. File contents never leave the machine; only metadata is read during the AI reasoning phase.<br /><br />
+                  FileMayor is an AI-powered filesystem tool that turns the vague intention of "I should clean this up" into a concrete, undoable action. Users describe what they want in plain English — "organise my downloads by project", "archive anything older than a year", "deduplicate this folder" — and the software scans the target directory, reasons over its structure, and proposes a reorganisation plan. Nothing moves until the user approves.<br /><br />
+                  The execution engine is built on the Chevza Doctrine, a six-layer security architecture that enforces workspace scope, inspects every batch for destructive patterns, and journals operations so a session is designed to be undoable with one command. AI planning sends file metadata (names, sizes, paths) and any SOP text you provide; file contents are sent only if you turn on &ldquo;Read inside documents&rdquo;.<br /><br />
                   FileMayor ships as a desktop application (macOS, Windows, Linux), a CLI available via npm, and an MCP server that connects to Claude Desktop, Claude Code, Cursor, and Zed. It is built and maintained by Lehlohonolo Goodwill Nchefu (Chevza) in South Africa.
                 </blockquote>
               </div>

@@ -22,6 +22,9 @@ export function Nav() {
           <span className="font-display text-[20px] tracking-tight text-text">
             {site.name}
           </span>
+          <span className="rounded-sm border border-accent/50 px-1.5 py-px font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+            Beta
+          </span>
           <span aria-hidden className="font-mono text-[14px] text-text-3">
             —
           </span>

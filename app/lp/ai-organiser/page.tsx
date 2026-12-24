@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'AI File Organiser — FileMayor',
   description:
-    'FileMayor uses AI to diagnose your messy folders, propose a reorganisation plan in plain English, and execute it — with a full undo if you change your mind.',
+    'FileMayor uses AI to diagnose your messy folders, propose a reorganisation plan in plain English, and execute it — with a journaled undo if you change your mind.',
   robots: { index: false, follow: false },
 };
 
@@ -20,7 +20,7 @@ const howItWorks = [
   { n: '01', title: 'Describe what you want', desc: '"Organise my Downloads by project", "archive everything older than 6 months", "find and remove duplicates." Natural language. No syntax.' },
   { n: '02', title: 'FileMayor diagnoses and plans', desc: 'The AI scans the folder structure — not file contents — and proposes a reorganisation in plain English. You can read every move before it happens.' },
   { n: '03', title: 'You approve. It executes.', desc: 'Nothing moves until you say so. When you approve, the engine executes the plan with a safety layer checking every operation.' },
-  { n: '04', title: 'Undo if anything is wrong', desc: 'Every move is journaled. One command reverses everything — in order, back to exactly where it was.' },
+  { n: '04', title: 'Undo if anything is wrong', desc: 'Moves are journaled. One command is designed to reverse them in order. Undo is not guaranteed in the current beta.' },
 ];
 
 const comparison = [
@@ -52,7 +52,7 @@ export default function LPAIOrganiserPage() {
         {/* Hero */}
         <div className="mb-20">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.06] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">
-            AI-powered · fully reversible · local-only
+            AI-powered · journaled undo · local-first
           </div>
           <h1 className="font-display text-[clamp(40px,6vw,72px)] font-normal leading-[1.08] tracking-tight">
             Your filesystem, finally organised.{' '}
@@ -60,7 +60,7 @@ export default function LPAIOrganiserPage() {
           </h1>
           <p className="mt-7 max-w-2xl text-[18px] leading-relaxed text-text-2">
             FileMayor uses AI to diagnose any folder, propose a reorganisation plan in plain
-            English, and execute it — safely, locally, and completely reversibly.
+            English, and execute it — locally, with a journaled undo.
             No rules to write. No syntax to learn.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">

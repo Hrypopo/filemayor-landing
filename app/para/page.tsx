@@ -7,7 +7,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'PARA Method, Automated — Sort Your Files by Actionability',
   description:
-    'Automate the PARA method on your filesystem. FileMayor scaffolds Projects, Areas, Resources, Archives and sorts files by actionability — one reversible command.',
+    'Automate the PARA method on your filesystem. FileMayor scaffolds Projects, Areas, Resources, Archives and sorts files by actionability — one undoable command.',
   alternates: { canonical: `${site.url}/para` },
 };
 
@@ -17,7 +17,7 @@ filemayor init --para
 # sort this folder by actionability (preview, with reasons)
 filemayor para .
 
-# execute — every move journaled and reversible
+# execute — moves journaled for undo
 filemayor apply`;
 
 const buckets = [
@@ -31,7 +31,7 @@ const steps = [
   { n: '01', t: 'Scaffold', d: 'filemayor init --para creates the four folders, each with a plain-English README that teaches the method, plus a tuned config.' },
   { n: '02', t: 'Sort by actionability', d: 'filemayor para . classifies every file from recency, type, folder names, and project markers — and shows the reason for each move.' },
   { n: '03', t: 'Review the plan', d: 'Nothing moves until you say so. Active projects move intact; ambiguous files are set aside for review, not guessed.' },
-  { n: '04', t: 'Apply with an undo', d: 'filemayor apply executes and journals every move. Changed your mind? filemayor undo reverses the whole session.' },
+  { n: '04', t: 'Apply with an undo', d: 'filemayor apply executes and journals its moves. Changed your mind? filemayor undo is designed to reverse the session.' },
 ];
 
 const faqSchema = {
@@ -51,7 +51,7 @@ const faqSchema = {
       name: 'Is there an app that automates PARA for my files?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. FileMayor is a free, local-first tool that scaffolds the four PARA folders and sorts files into them by actionability signals — recency, file type, folder names, and project markers — auto-archiving anything you have not touched in months. Every move is reversible via a journal.',
+        text: 'Yes. FileMayor is a free, local-first tool that scaffolds the four PARA folders and sorts files into them by actionability signals — recency, file type, folder names, and project markers — auto-archiving anything you have not touched in months. Moves are journaled so they can usually be undone.',
       },
     },
     {
@@ -59,7 +59,7 @@ const faqSchema = {
       name: 'Does FileMayor send my files anywhere to do PARA sorting?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. The deterministic PARA sorter runs entirely on your machine and makes no network calls. Optional AI refinement (via Claude through the MCP server) shares only file metadata — names, sizes, paths — never file contents.',
+        text: 'No. The deterministic PARA sorter runs entirely on your machine and makes no network calls. Optional AI refinement (via Claude through the MCP server) shares file metadata — names, sizes, paths — and not file contents unless you opt in.',
       },
     },
   ],
@@ -93,7 +93,7 @@ export default function ParaPage() {
               Projects, Areas, Resources, Archives — the method that organizes everything by
               actionability instead of topic. FileMayor builds it into the engine: scaffold the four
               folders, sort by actionability, and auto-archive what&rsquo;s gone stale. One command.
-              Fully reversible. Nothing leaves your machine.
+              Journaled for undo. Files stay on your machine.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/download" className="btn btn-primary">
@@ -135,7 +135,7 @@ export default function ParaPage() {
           <div className="container-prose max-w-3xl">
             <div className="section-label">Three commands</div>
             <h2 className="font-display text-[clamp(28px,3.5vw,40px)] font-normal leading-tight tracking-tight">
-              From mess to PARA, reversibly.
+              From mess to PARA, with undo.
             </h2>
             <p className="mt-6 text-[16.5px] leading-relaxed text-text-2">
               Install once with <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">npm install -g filemayor</code>{' '}
@@ -191,7 +191,7 @@ export default function ParaPage() {
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-text-2">
                   Through <Link href="/mcp" className="text-accent underline underline-offset-4">Claude via the MCP server</Link>,
                   the AI judges true actionability per file and proposes buckets — then hands moves to
-                  the same reversible engine. You confirm; it applies.
+                  the same journaled engine. You confirm; it applies.
                 </p>
               </li>
             </ul>

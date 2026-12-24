@@ -7,7 +7,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'FileMayor for Teams',
   description:
-    'A shared, reversible filesystem workflow for engineering and ops teams. Local-only execution, audit-ready operation logs. Cross-platform CLI, MCP, and desktop.',
+    'A shared, journaled filesystem workflow for engineering and ops teams. Local-only execution, audit-ready operation logs. Cross-platform CLI, MCP, and desktop.',
   alternates: { canonical: '/teams' },
 };
 
@@ -30,7 +30,7 @@ const faqSchema = {
       name: 'Does FileMayor send our files or data anywhere?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. The core engine runs entirely on the machine. Optional AI planning sends only file metadata — names, sizes, paths, extensions — never file contents, and can be disabled entirely. The CLI sends one anonymous version+OS+command ping per version (no file names or paths); disable it with FILEMAYOR_NO_TELEMETRY=1. License validation runs locally with a 30-day offline grace period.',
+        text: 'No. The core engine runs entirely on the machine. Optional AI planning sends file metadata — names, sizes, paths, extensions — and SOP text; file contents only if you turn on “Read inside documents”. The CLI sends one anonymous version+OS+command ping per version (no file names or paths); disable it with FILEMAYOR_NO_TELEMETRY=1. License validation runs locally with a 30-day offline grace period.',
       },
     },
     {
@@ -38,7 +38,7 @@ const faqSchema = {
       name: 'Is there an audit trail for compliance?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Every operation is journaled — what changed, when, and by which session — and exportable to CSV or JSON. The journal is the same durable record that powers undo, so the audit log and the rollback mechanism are one and the same.',
+        text: 'Yes. Operations are journaled — what changed, when, and by which session — and exportable to CSV or JSON. The journal is the same durable record that powers undo, so the audit log and the rollback mechanism are one and the same.',
       },
     },
     {
@@ -63,23 +63,23 @@ const faqSchema = {
 const pillars = [
   {
     label: 'Local-only by default',
-    title: 'Files never leave the machine.',
-    body: 'The engine runs locally on macOS, Windows, and Linux. Optional AI planning sends only metadata — never contents — and disables cleanly. The CLI sends one anonymous version+command ping per version; disable with FILEMAYOR_NO_TELEMETRY=1.',
+    title: 'Files stay on the machine.',
+    body: 'The engine runs locally on macOS, Windows, and Linux. Optional AI planning sends metadata (names, sizes, paths) and SOP text — contents only if you turn on “Read inside documents”. The CLI sends one anonymous version+command ping per version; disable with FILEMAYOR_NO_TELEMETRY=1.',
   },
   {
     label: 'Audit-ready operation log',
-    title: 'Every change, journaled and exportable.',
+    title: 'Changes journaled and exportable.',
     body: 'The same durable journal that powers undo doubles as your audit trail. Export to CSV or JSON for reviews, compliance, and incident response.',
   },
   {
-    label: 'Reversible by design',
+    label: 'Designed to be undoable',
     title: 'One undo for the whole session.',
-    body: 'The Curative Triad separates planning from execution: nothing is touched until approved, and undo --all rolls back an entire session. Mistakes are recoverable, not catastrophic.',
+    body: 'The Curative Triad separates planning from execution: nothing is touched until approved, and undo --all is designed to roll back an entire session. Undo is not yet guaranteed in the beta.',
   },
   {
     label: 'Built for automation',
     title: 'A CLI and MCP your stack can drive.',
-    body: 'Every command speaks --json, so FileMayor drops into CI, cron, and runbooks. The MCP server lets your team’s AI assistants plan and apply filesystem work under the same guardrails.',
+    body: 'Many commands speak --json, so FileMayor drops into CI, cron, and runbooks. The MCP server lets your team’s AI assistants plan and apply filesystem work under the same guardrails.',
   },
 ];
 
@@ -117,7 +117,7 @@ export default function TeamsPage() {
               <em className="not-italic text-accent italic">with a paper trail.</em>
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-text-2 md:text-xl">
-              FileMayor gives engineering, data, and ops teams one reversible workflow for
+              FileMayor gives engineering, data, and ops teams one journaled workflow for
               organising files at scale — local-only execution, an audit-ready operation
               log on every change, and opt-out anonymous telemetry (FILEMAYOR_NO_TELEMETRY=1).
               Cross-platform CLI, MCP, and desktop.
@@ -228,7 +228,7 @@ export default function TeamsPage() {
         <section className="py-16 md:py-20">
           <div className="container-prose max-w-3xl">
             <h2 className="font-display text-[clamp(28px,3.5vw,44px)] font-normal leading-tight tracking-tight">
-              Bring a reversible workflow to your team.
+              Bring a journaled workflow to your team.
             </h2>
             <p className="mt-5 text-[16.5px] leading-relaxed text-text-2">
               Free to install and use. If you're evaluating FileMayor for your team or have

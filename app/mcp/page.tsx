@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PausedNotice } from '@/components/PausedNotice';
 import Link from 'next/link';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
@@ -44,7 +45,7 @@ const faqSchema = {
       name: 'Is it safe to let an AI move my files?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The MCP server runs under the same six-layer Chevza Doctrine guardrails as the rest of FileMayor. The AI proposes a plan; nothing is touched until it is applied, the Guardrail layer refuses destructive batches, and every operation is journaled so undo --all reverses the whole session. Execution is local-only — no file contents leave the machine.',
+        text: 'The MCP server runs under the same six-layer Chevza Doctrine guardrails as the rest of FileMayor. The AI proposes a plan; nothing is touched until it is applied, the Guardrail layer refuses destructive batches, and operations are journaled so undo --all is designed to reverse the session. Execution is local; file contents are not sent unless you opt in.',
       },
     },
     {
@@ -52,7 +53,7 @@ const faqSchema = {
       name: 'Does the MCP server send my files to the model?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No. Only metadata — names, sizes, paths, extensions — is shared so the model can reason about structure. File contents never leave your machine, and all execution happens locally.',
+        text: 'Not by default. Metadata — names, sizes, paths, extensions — is shared so the model can reason about structure. File contents are sent only if you turn on “Read inside documents”, and all execution happens locally.',
       },
     },
     {
@@ -70,15 +71,15 @@ const steps = [
   { n: '01', t: 'Add the server', d: "Drop one entry into your client's MCP config. No build step, no glue code — npx -y filemayor-mcp starts the server on demand." },
   { n: '02', t: 'Restart the client', d: 'Claude Desktop, Cursor, or Zed picks up the FileMayor tools automatically on the next launch.' },
   { n: '03', t: 'Ask in plain language', d: '"Diagnose my Downloads", "dedupe this folder", "archive anything older than a year." The model plans; you approve.' },
-  { n: '04', t: 'Apply with rollback', d: 'Approved plans run locally and journal every move. Changed your mind? undo --all reverses the entire session.' },
+  { n: '04', t: 'Apply with rollback', d: 'Approved plans run locally and journal their moves. Changed your mind? undo --all is designed to reverse the session.' },
 ];
 
 const clients = ['Claude Desktop', 'Claude Code', 'Cursor', 'Zed'];
 
 const benefits = [
-  ['Local-only execution', 'The engine runs on your machine. No file contents are uploaded — ever.'],
-  ['Same guardrails', 'Identical Chevza Doctrine safety layers as the CLI and desktop app.'],
-  ['Journaled & reversible', 'Every operation is logged; undo from chat or the command line.'],
+  ['Local-only execution', 'The engine runs on your machine. File contents are not sent unless you opt in.'],
+  ['Same guardrails', 'The same Chevza Doctrine safety layers as the CLI and desktop app.'],
+  ['Journaled for undo', 'Operations are logged; undo from chat or the command line.'],
   ['Zero glue code', 'One config entry. npx handles the rest. Nothing to maintain.'],
 ];
 
@@ -87,6 +88,7 @@ export default function MCPPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Nav />
+      <PausedNotice what="The MCP server" />
       <main id="main">
 
         {/* Hero */}
@@ -98,8 +100,8 @@ export default function MCPPage() {
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-text-2 md:text-xl">
               The FileMayor MCP server gives Claude, Cursor, Zed, and any MCP-aware client the
-              power to diagnose folders, plan moves, and apply them — under the same journaled,
-              reversible guardrails as the CLI. One config entry. No data leaves the machine.
+              power to diagnose folders, plan moves, and apply them — under the same journaled
+              guardrails as the CLI. One config entry. File contents are not sent unless you opt in.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/skill" className="btn btn-primary">
@@ -165,7 +167,7 @@ export default function MCPPage() {
             <p className="mt-6 text-[16.5px] leading-relaxed text-text-2">
               Giving a model write access to your filesystem sounds reckless. It is not —
               because the model only ever proposes. The FileMayor engine, not the AI, decides
-              what is allowed, executes locally, and keeps a reversible record of every move.
+              what is allowed, executes locally, and keeps a journal of its moves for undo.
             </p>
             <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {benefits.map(([t, d]) => (

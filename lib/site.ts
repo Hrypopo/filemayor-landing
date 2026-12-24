@@ -32,10 +32,6 @@ export const site = {
   },
   hook: 'Your AI can suggest. FileMayor can act — with one undo to roll it back.',
   metrics: {
-    npmInstalls: 25000,
-    testsPassing: 128,
-    runtimeVulns: 0,
-    runtimeDeps: 4,
     locales: 10,
     securityLayers: 6,
   },

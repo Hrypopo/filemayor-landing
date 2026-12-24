@@ -89,8 +89,8 @@ export default function Post() {
             justification for every proposed move. Nothing is applied yet.
           </Li>
           <Li>
-            <strong>Apply</strong> — execute an approved plan, with every operation
-            written to a write-ahead journal before the move happens.
+            <strong>Apply</strong> — execute an approved plan, with operations
+            written to a write-ahead journal so they can usually be undone.
           </Li>
           <Li>
             <strong>Undo</strong> — roll back an entire session to the exact pre-operation

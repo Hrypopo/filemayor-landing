@@ -73,7 +73,7 @@ export function CommandBar({ className }: CommandBarProps) {
         </span>
       </div>
       <div className="flex flex-wrap gap-1.5 border-t border-border/60 bg-bg/30 px-5 py-3 font-mono text-[11px] text-text-2 md:px-6">
-        <span>local · offline-first · journaled · undo-anything</span>
+        <span>local · offline-first · journaled · undo</span>
       </div>
     </div>
   );

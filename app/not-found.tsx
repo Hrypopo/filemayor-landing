@@ -15,8 +15,8 @@ export default function NotFound() {
             </h1>
             <p className="mt-6 max-w-prose text-lg leading-relaxed text-text-2">
               This URL doesn&rsquo;t resolve to anything — the one kind of mess
-              FileMayor can&rsquo;t organise. Fortunately, everything here is
-              reversible too.
+              FileMayor can&rsquo;t organise. Fortunately, the back button
+              still works.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/" className="btn btn-primary">

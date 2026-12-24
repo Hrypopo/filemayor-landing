@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
+import { PausedNotice } from '@/components/PausedNotice';
 import Link from 'next/link';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'FileMayor — Organiseur de fichiers IA, gratuit et réversible',
+  title: 'FileMayor — Organiseur de fichiers IA, gratuit, avec annulation',
   description:
-    "FileMayor organise vos dossiers avec un plan IA que vous approuvez d'abord — et un journal qui rend chaque opération réversible. Gratuit sur Mac, Windows et Linux.",
+    "FileMayor organise vos dossiers avec un plan IA que vous approuvez d'abord — et un journal conçu pour pouvoir annuler les opérations. Gratuit sur Mac, Windows et Linux.",
   alternates: {
     canonical: 'https://filemayor.com/fr',
     languages: { en: 'https://filemayor.com', fr: 'https://filemayor.com/fr', pt: 'https://filemayor.com/pt' },
@@ -26,8 +27,8 @@ const features = [
     cmd: 'filemayor cure ~/Téléchargements',
   },
   {
-    title: 'Annulation totale',
-    body: 'Chaque opération est journalisée. Une seule commande suffit pour annuler toute une session — même après un crash. Vos fichiers retrouvent leur place exacte.',
+    title: 'Annulation journalisée',
+    body: 'Les opérations sont journalisées. Une seule commande est conçue pour annuler toute une session. En bêta, l’annulation n’est pas garantie.',
     cmd: 'filemayor undo --all',
   },
   {
@@ -40,11 +41,11 @@ const features = [
 const faqs = [
   {
     q: 'FileMayor envoie-t-il mes fichiers dans le cloud ?',
-    a: "Non. Le moteur tourne entièrement sur votre machine. Seules les métadonnées (noms, tailles, chemins) sont envoyées à votre fournisseur IA si vous utilisez les commandes IA. Le contenu de vos fichiers ne quitte jamais votre ordinateur.",
+    a: "Non. Le moteur tourne entièrement sur votre machine. Seules les métadonnées (noms, tailles, chemins) sont envoyées à votre fournisseur IA si vous utilisez les commandes IA. Le contenu de vos fichiers n’est envoyé que si vous activez « Lire le contenu des documents ». La CLI envoie aussi un ping anonyme de version (désactivable).",
   },
   {
     q: "Que se passe-t-il si je change d'avis après une organisation ?",
-    a: "Tapez `filemayor undo --all`. Chaque déplacement est enregistré dans un journal write-ahead qui survit aux crashes. Tout revient exactement à son emplacement d'origine.",
+    a: "Tapez `filemayor undo --all`. Les déplacements sont enregistrés dans un journal write-ahead, ce qui permet généralement de les annuler. En bêta, l’annulation n’est pas garantie.",
   },
   {
     q: 'Est-ce vraiment gratuit ?',
@@ -66,7 +67,7 @@ export default function FrPage() {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
             name: site.name,
-            description: 'Organiseur de fichiers IA, gratuit et réversible.',
+            description: 'Organiseur de fichiers IA, gratuit, avec annulation journalisée.',
             url: 'https://filemayor.com/fr',
             applicationCategory: 'UtilitiesApplication',
             operatingSystem: 'Windows, macOS, Linux',
@@ -77,6 +78,7 @@ export default function FrPage() {
         }}
       />
       <Nav />
+      <PausedNotice what="FileMayor" />
       <main id="main">
         {/* Hero */}
         <section className="border-b border-border py-24 md:py-32">
@@ -102,7 +104,7 @@ export default function FrPage() {
               npm install -g filemayor
             </code>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-              {['Gratuit, toujours', 'Aucune donnée dans le cloud', 'Annulation totale', 'Mac · Windows · Linux'].map((p) => (
+              {['Gratuit, toujours', 'Fichiers en local', 'Annulation journalisée', 'Mac · Windows · Linux'].map((p) => (
                 <li key={p} className="flex items-center gap-2 font-mono text-[12px] text-text-3">
                   <span className="size-1.5 rounded-full bg-accent" aria-hidden />
                   {p}
@@ -148,7 +150,7 @@ export default function FrPage() {
             <p className="mt-6 text-lg leading-relaxed text-text-2">
               Ajoutez une entrée dans votre config MCP et Claude Desktop ou Claude Code
               peut diagnostiquer vos dossiers, proposer un plan et l&apos;exécuter — avec
-              FileMayor comme couche de sécurité. Tout est journalisé et réversible.
+              FileMayor comme couche de sécurité. Les opérations sont journalisées pour l’annulation.
             </p>
             <pre className="mt-6 overflow-x-auto rounded-xl border border-border bg-surface p-4 font-mono text-[13px] leading-relaxed text-text-2">
               <code>{`{

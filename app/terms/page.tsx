@@ -100,8 +100,8 @@ export default function TermsPage() {
               <p className="mt-5 text-[15.5px] leading-relaxed">
                 {site.name} ships with extensive safeguards: the Curative Triad separates
                 planning from execution, the Chevza Doctrine layers six independent safety
-                checks between an AI plan and your filesystem, and every operation is
-                journaled and reversible. With that said: software runs on your hardware,
+                checks between an AI plan and your filesystem, and operations are
+                journaled so they can usually be undone (undo is not guaranteed in the current beta). With that said: software runs on your hardware,
                 operates on your filesystem, and can interact unexpectedly with other tools
                 installed on your machine.
               </p>

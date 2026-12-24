@@ -9,26 +9,11 @@ interface Metric {
   sub?: string;
 }
 
-const formatNumber = (n: number) => {
-  if (n >= 1000) return `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k+`;
-  return n.toLocaleString();
-};
-
 export function OpenMetrics() {
-  const [npmTotal, setNpmTotal] = useState<number | null>(null);
   const [stars, setStars] = useState<number | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    fetch('https://api.npmjs.org/downloads/range/last-year/filemayor')
-      .then((r) => r.json())
-      .then((d) => {
-        if (cancelled) return;
-        const sum =
-          (d?.downloads ?? []).reduce((acc: number, x: { downloads: number }) => acc + x.downloads, 0) || null;
-        if (sum) setNpmTotal(sum);
-      })
-      .catch(() => {});
     fetch('https://api.github.com/repos/Hrypopo/FileMayor')
       .then((r) => r.json())
       .then((d) => {
@@ -42,19 +27,9 @@ export function OpenMetrics() {
 
   const metrics: Metric[] = [
     {
-      label: 'npm installs',
-      value: formatNumber(npmTotal ?? site.metrics.npmInstalls),
-      sub: 'last 12 months',
-    },
-    {
       label: 'GitHub stars',
       value: stars !== null ? stars.toLocaleString() : '—',
       sub: 'Hrypopo/FileMayor',
-    },
-    {
-      label: 'tests passing',
-      value: site.metrics.testsPassing.toString(),
-      sub: '0 vulnerabilities',
     },
     {
       label: 'locales',
@@ -75,10 +50,10 @@ export function OpenMetrics() {
           Proof, not claim.
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-2">
-          These numbers update from npm and GitHub directly. No marketing rounding.
+          GitHub stars update from GitHub directly. No marketing rounding.
         </p>
 
-        <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4">
+        <dl className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-2">
           {metrics.map((m) => (
             <div key={m.label} className="bg-surface p-7">
               <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-text-3">

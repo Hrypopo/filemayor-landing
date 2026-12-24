@@ -1,7 +1,5 @@
 import Link from 'next/link';
-import { site } from '@/lib/site';
 import { HeroDemo } from './HeroDemo';
-import { InstallButton } from './InstallButton';
 
 export function Hero() {
   return (
@@ -29,16 +27,13 @@ export function Hero() {
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <Link href="/download" className="btn btn-primary">
-                Download {site.name}
+                Join the beta
                 <span aria-hidden>→</span>
               </Link>
-              <InstallButton />
             </div>
 
             <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.14em] text-text-3">
-              Free forever · Mac · Windows · Linux
-              <span className="mx-2 text-border-strong" aria-hidden>·</span>
-              CLI · Desktop · <span className="text-text-2">MCP for Claude</span>
+              Public beta · downloads paused while we fix known bugs
             </p>
           </div>
 

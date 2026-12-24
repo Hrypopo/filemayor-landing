@@ -72,7 +72,7 @@ export default function SkillPage() {
               commands in the right order, with the safety rails intact.
             </p>
             <p className="mt-4 max-w-2xl font-mono text-[12px] uppercase tracking-[0.14em] text-text-3">
-              Files never leave your machine · the LLM only orchestrates · undo always works
+              Files stay on your machine · the LLM only orchestrates · moves journaled for undo
             </p>
           </div>
         </section>
@@ -203,8 +203,8 @@ rm -rf /tmp/fm-skill`}
               </Link>{' '}
               on your machine. AI metadata-only calls only fire when you explicitly use a
               command that involves them (<code className="font-mono text-[14px]">explain</code>,{' '}
-              <code className="font-mono text-[14px]">cure</code>); the rest of the verbs are
-              fully offline.
+              <code className="font-mono text-[14px]">cure</code>); the rest of the verbs
+              run locally.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-text-2">
               Disable all AI with{' '}

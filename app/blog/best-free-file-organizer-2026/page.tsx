@@ -40,7 +40,7 @@ const faqSchema = {
       name: 'What is the best free file organizer for Mac in 2026?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'FileMayor is the best free file organizer for Mac in 2026 if you want AI-powered planning with full undo. It runs locally (no subscription), works on macOS, Windows, and Linux, and organizes files using a reversible journal so nothing is permanently lost.',
+        text: 'FileMayor is the best free file organizer for Mac in 2026 if you want AI-powered planning with journaled undo. It runs locally (no subscription), works on macOS, Windows, and Linux, and organizes files using an undo journal so moves can usually be reversed.',
       },
     },
     {
@@ -56,7 +56,7 @@ const faqSchema = {
       name: 'Can AI organize my files for free?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. FileMayor uses AI to diagnose your folders, propose a reorganization plan, and execute it with a full undo. The core AI planning (via Claude Desktop or the MCP server) is free. An optional Gemini/OpenAI/Anthropic key unlocks the standalone AI planner for non-Claude clients.',
+        text: 'Yes. FileMayor uses AI to diagnose your folders, propose a reorganization plan, and execute it with a journaled undo. The core AI planning (via Claude Desktop or the MCP server) is free. An optional Gemini/OpenAI/Anthropic key unlocks the standalone AI planner for non-Claude clients.',
       },
     },
     {
@@ -138,8 +138,8 @@ export default function Post() {
           FileMayor is a free, open-source file organizer that runs on Mac, Windows, and Linux.
           Its standout feature is the Curative Triad: diagnose → plan → apply. The AI reasons
           about your folder, proposes a set of moves in plain English, and only executes after
-          you approve. Every move is written to a journal. A single command reverses the entire
-          session.
+          you approve. Moves are written to a journal. A single command is designed to reverse
+          the session.
         </P>
         <Ul>
           <Li>
@@ -214,7 +214,7 @@ export default function Post() {
         <Ul>
           <Li>
             <strong>You want AI to think about the folder and propose a plan</strong> → FileMayor.
-            It&rsquo;s the only free tool with a plan-then-apply gate and full undo.
+            It&rsquo;s the only free tool with a plan-then-apply gate and journaled undo.
           </Li>
           <Li>
             <strong>Your only problem is duplicates</strong> → fdupes or rmlint, then FileMayor

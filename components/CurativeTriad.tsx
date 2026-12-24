@@ -14,8 +14,8 @@ const steps = [
   {
     n: '03 · Apply',
     cmd: 'filemayor apply',
-    title: 'Execute. Reversibly.',
-    desc: 'Every move is journaled. One command undoes everything. Psychological safety is the feature.',
+    title: 'Execute. Journaled.',
+    desc: 'Moves are journaled so they can usually be undone with one command. Undo is not guaranteed in the current beta.',
   },
 ];
 

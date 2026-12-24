@@ -4,7 +4,7 @@ import { Article, P, H2, H3, Pull, Code, Ul, Li } from '@/components/Article';
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
-  headline: "Why FileMayor ships four runtime dependencies — and why that's still minimal.",
+  headline: "Why FileMayor keeps its runtime dependencies few — and why that matters.",
   url: 'https://filemayor.com/blog/three-dependencies',
   datePublished: '2026-04-26',
   author: { '@type': 'Person', name: 'Lehlohonolo Goodwill Nchefu' },
@@ -18,12 +18,12 @@ const breadcrumb = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://filemayor.com' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://filemayor.com/blog' },
-    { '@type': 'ListItem', position: 3, name: 'Why FileMayor ships four runtime dependencies', item: 'https://filemayor.com/blog/three-dependencies' },
+    { '@type': 'ListItem', position: 3, name: 'Why FileMayor keeps its runtime dependencies few', item: 'https://filemayor.com/blog/three-dependencies' },
   ],
 };
 
 export const metadata: Metadata = {
-  title: 'Why FileMayor ships four runtime dependencies',
+  title: 'Why FileMayor keeps its runtime dependencies few',
   description:
     'Most modern tools are dependency forests. FileMayor was built with a different constraint.',
   alternates: { canonical: '/blog/three-dependencies' },
@@ -37,7 +37,7 @@ export default function Post() {
       <Article
         header={{
           kicker: 'Engineering · trust',
-          title: "Why FileMayor ships four runtime dependencies — and why that's still minimal.",
+          title: "Why FileMayor keeps its runtime dependencies few — and why that matters.",
           dek: 'Most modern tools are dependency forests. FileMayor was built with a different constraint.',
           date: '2026.04.26',
           readTime: '5 min read',
@@ -63,8 +63,8 @@ export default function Post() {
           intent and execution.
         </Pull>
         <P>
-          FileMayor ships with four runtime dependencies: <Code>electron-updater</Code>,{' '}
-          <Code>tar</Code>, <Code>yauzl</Code>, and <Code>framer-motion</Code>. That is the entire list.
+          FileMayor ships with a small number of runtime dependencies, including <Code>electron-updater</Code>,{' '}
+          <Code>tar</Code>, <Code>yauzl</Code>, and <Code>framer-motion</Code>.
         </P>
 
         <H2>Why this matters</H2>
@@ -100,7 +100,7 @@ export default function Post() {
           &quot;Zero dependency&quot; is a popular claim. It is also often misleading.
         </P>
         <P>
-          FileMayor uses four carefully selected packages for specific, constrained
+          FileMayor uses a few carefully selected packages for specific, constrained
           purposes — update delivery, archive handling, and interface animation.
           Rewriting these from scratch would increase maintenance burden, introduce new
           untested code paths, and distract from the core problem FileMayor solves.

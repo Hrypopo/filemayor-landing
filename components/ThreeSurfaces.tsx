@@ -2,7 +2,7 @@ const surfaces = [
   {
     label: 'CLI',
     title: 'In your terminal.',
-    desc: '15 commands. Pure Node.js. Four runtime dependencies. Pipes to jq.',
+    desc: '15 commands. Pure Node.js. Pipes to jq.',
     code: 'npm install -g filemayor',
   },
   {
@@ -14,7 +14,7 @@ const surfaces = [
   {
     label: 'PWA',
     title: 'In your browser.',
-    desc: 'Installable web app. File System Access API. No upload, ever.',
+    desc: 'Installable web app (limited preview). Not equivalent to the desktop app — use desktop or CLI for real moves.',
     code: 'app.filemayor.com',
   },
 ];

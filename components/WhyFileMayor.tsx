@@ -1,15 +1,15 @@
 const pillars = [
   {
     h: 'Local-first.',
-    p: 'Files never leave your machine. No cloud, no uploads, no tracking. The privacy posture is provable, not promised.',
+    p: 'Files stay on your machine. AI planning sends file names and paths, not contents (unless you opt in). The CLI sends an anonymous version ping you can disable.',
   },
   {
-    h: 'Supply-chain secure.',
-    p: 'Four runtime dependencies. No hidden npm vulnerabilities. No bloated node_modules in your trust boundary.',
+    h: 'Supply-chain conscious.',
+    p: 'A small set of runtime dependencies. No bloated node_modules in your trust boundary.',
   },
   {
     h: 'Rollback safety.',
-    p: 'Every move is journaled. One command undoes the whole session. Explore aggressively without losing data.',
+    p: 'Moves are journaled so a session can usually be undone with one command. Undo is not yet guaranteed in the beta.',
   },
   {
     h: 'Extensible SOPs.',

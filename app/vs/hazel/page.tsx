@@ -62,10 +62,10 @@ const matrix = [
   { row: 'Pricing', fm: 'Free', hz: '$42 one-time' },
   { row: 'Interaction model', fm: 'Describe intent → AI plans → approve → apply → undo', hz: 'Write IF/THEN rules per folder' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', hz: '✗' },
-  { row: 'Rollback', fm: '✓ Full session journal · undo --all', hz: '✗ No native undo for batched moves' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --all', hz: '✗ No native undo for batched moves' },
   { row: 'Watch mode', fm: '✓ Yes — free', hz: '✓ Yes — core feature' },
   { row: 'AppleScript integration', fm: '✗', hz: '✓ Yes — full macOS automation' },
-  { row: 'CLI access', fm: '✓ 15 commands, --json everywhere', hz: 'Shell scripts via rules only' },
+  { row: 'CLI access', fm: '✓ 15 commands, --json on many', hz: 'Shell scripts via rules only' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', hz: '✗' },
   { row: 'Telemetry', fm: '✓ None', hz: '✓ None' },
   { row: 'Best for', fm: 'AI-planned ops on any OS, with safety + rollback', hz: 'Mac power users who want precise explicit rules' },
@@ -171,20 +171,20 @@ export default function VsHazel() {
           <div className="container-prose max-w-3xl">
             <div className="section-label">When FileMayor is the right call</div>
             <h2 className="font-display text-[clamp(28px,3.5vw,40px)] font-normal leading-tight tracking-tight">
-              Cross-platform, AI-planned, reversible.
+              Cross-platform, AI-planned, journaled.
             </h2>
             <p className="mt-6 text-[16.5px] leading-relaxed text-text-2">
               FileMayor exists for the cases Hazel does not cover well: Windows and Linux
               machines, teams that want a shared CLI workflow, anyone who would rather
               describe what they want in plain English than write rules, and anyone who
-              wants the safety net of a full-session undo on every operation.
+              wants the safety net of a session undo journal.
             </p>
             <p className="mt-4 text-[16.5px] leading-relaxed text-text-2">
               The Curative Triad —{' '}
               <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">explain → cure → apply</code>
-              {' '}— separates planning from execution by design. The Chevza Doctrine ensures
-              that even when an AI proposes a destructive plan, six layers of safety
-              architecture sit between the proposal and your filesystem.
+              {' '}— separates planning from execution by design. The Chevza Doctrine is designed
+              so that even when an AI proposes a destructive plan, layers of safety
+              checks sit between the proposal and your filesystem.
             </p>
           </div>
         </section>
@@ -206,7 +206,7 @@ export default function VsHazel() {
               {[
                 'No per-folder rule configuration — describe the goal once, FileMayor generates the plan.',
                 'Works identically on macOS, Windows, and Linux — one CLI, one workflow, any machine.',
-                'Every operation is logged and reversible — Hazel has no equivalent undo for batched moves.',
+                'Operations are logged for undo — Hazel has no equivalent undo for batched moves.',
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-[15.5px] text-text-2">
                   <span className="mt-0.5 shrink-0 font-mono text-accent">→</span>
