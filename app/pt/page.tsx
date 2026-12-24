@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PausedNotice } from '@/components/PausedNotice';
 import Link from 'next/link';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
@@ -77,6 +78,7 @@ export default function PtPage() {
         }}
       />
       <Nav />
+      <PausedNotice what="FileMayor" />
       <main id="main">
         {/* Hero */}
         <section className="border-b border-border py-24 md:py-32">

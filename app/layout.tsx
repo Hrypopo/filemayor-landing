@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { BetaBanner } from '@/components/BetaBanner';
 import { Suspense } from 'react';
 import { Fraunces, Geist, Geist_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
@@ -168,6 +169,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <BetaBanner />
         {children}
         <Suspense>
           <UtmTracker />

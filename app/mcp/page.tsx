@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PausedNotice } from '@/components/PausedNotice';
 import Link from 'next/link';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
@@ -87,6 +88,7 @@ export default function MCPPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <Nav />
+      <PausedNotice what="The MCP server" />
       <main id="main">
 
         {/* Hero */}

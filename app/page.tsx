@@ -4,7 +4,6 @@ import { Hero } from '@/components/Hero';
 import { HeroProof } from '@/components/HeroProof';
 import { WhatsNew } from '@/components/WhatsNew';
 import { MissionControl } from '@/components/MissionControl';
-import { MCPSection } from '@/components/MCPSection';
 import { RealOutput } from '@/components/RealOutput';
 import { ProofStrip } from '@/components/ProofStrip';
 import { FAQ, faqItems } from '@/components/FAQ';
@@ -27,7 +26,6 @@ export default function HomePage() {
         <HeroProof />
         <WhatsNew />
         <MissionControl />
-        <MCPSection />
         <RealOutput />
         <ProofStrip />
         <FAQ />

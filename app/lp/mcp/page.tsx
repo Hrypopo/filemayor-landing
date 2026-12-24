@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PausedNotice } from '@/components/PausedNotice';
 import Link from 'next/link';
 import { site } from '@/lib/site';
 
@@ -27,6 +28,7 @@ const proof = [
 export default function LPMCPPage() {
   return (
     <main className="min-h-screen bg-bg text-text" style={{ fontFamily: "'Helvetica Neue', Arial, sans-serif" }}>
+      <PausedNotice what="The MCP server" />
 
       {/* Nav — minimal */}
       <nav className="border-b border-border px-6 py-4 md:px-12">
