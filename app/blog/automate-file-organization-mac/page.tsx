@@ -61,7 +61,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 4,
       name: 'Review and apply the plan',
-      text: 'Run "filemayor apply" to execute the plan. Every move is written to a journal before it happens.',
+      text: 'Run "filemayor apply" to execute the plan. Moves are written to a journal so they can usually be undone.',
     },
     {
       '@type': 'HowToStep',
@@ -155,8 +155,8 @@ export default function Post() {
           FileMayor works this way. You run <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor cure ~/Downloads</code> and it
           returns a structured plan: which files go where, which duplicates to remove,
           which stale items to archive. Nothing moves until you approve. And when you
-          apply, every operation is journaled so <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --all</code> reverses
-          the entire session if the plan was wrong about something.
+          apply, operations are journaled so <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --all</code> can usually reverse
+          the session if the plan was wrong about something.
         </P>
         <P>
           For ongoing watch mode — routing new files as they arrive — FileMayor watches
@@ -174,7 +174,7 @@ export default function Post() {
         <P>
           The right answer depends on how you think about the problem. If you find it
           satisfying to specify exactly what should happen under every condition, Hazel is
-          yours. If you just want the mess dealt with — reviewably, reversibly — FileMayor
+          yours. If you just want the mess dealt with — reviewably, with an undo journal — FileMayor
           is likely a better fit.
         </P>
         <P>

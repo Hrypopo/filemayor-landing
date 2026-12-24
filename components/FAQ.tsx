@@ -7,19 +7,19 @@ export const faqItems = [
   },
   {
     q: 'Does FileMayor send my files anywhere?',
-    a: 'No. The core engine runs entirely on your machine. The optional AI features (the Curative Triad) call out to a model only with file metadata — names, sizes, paths, extensions — never file contents. Disable AI entirely and the rest still works.',
+    a: 'Your files stay on your machine. The optional AI features (the Curative Triad) send file metadata — names, sizes, paths, extensions — plus any SOP text you provide to an AI service. File contents are sent only if you turn on “Read inside documents”. The CLI also sends an anonymous version ping (disable with FILEMAYOR_NO_TELEMETRY=1).',
   },
   {
     q: 'How does Undo work?',
-    a: 'Every move is recorded in a journal kept inside the workspace. `filemayor undo` reverses the most recent operation; `undo --all` reverses the entire session. The journal persists across crashes and reboots, so you can roll back even after closing the laptop.',
+    a: 'Moves are recorded in a journal kept inside the workspace. `filemayor undo` reverses the most recent operation; `undo --all` is designed to reverse the entire session. In the current beta undo is not guaranteed — if a journal write fails, those moves may not be undoable — so keep backups of anything important.',
   },
   {
     q: 'Can I script it?',
-    a: 'Yes. The CLI is the canonical surface. Every command accepts `--json`, so you can pipe to jq, integrate with shell scripts, or wire it into CI. The Desktop app and the PWA are visual layers over the same engine — anything you script with the CLI works identically in the others.',
+    a: 'Yes. The CLI is the canonical surface. Many commands accept `--json`, so you can pipe to jq, integrate with shell scripts, or wire it into CI. The Desktop app is a visual layer over the same engine; the browser version is a limited preview and is not equivalent.',
   },
   {
     q: 'What if the AI proposes a bad plan?',
-    a: 'The Curative Triad separates planning from execution by design. `cure` outputs a plan; nothing is touched until you run `apply`. The Guardrail layer additionally refuses destructive batches even when planned. And if a plan slips through that you regret, `undo --all` rolls it back.',
+    a: 'The Curative Triad separates planning from execution by design. `cure` outputs a plan; nothing is touched until you run `apply`. The Guardrail layer additionally refuses destructive batches even when planned. And if a plan slips through that you regret, `undo --all` can usually roll it back.',
   },
 ];
 

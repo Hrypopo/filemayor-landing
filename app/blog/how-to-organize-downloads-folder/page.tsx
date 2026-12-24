@@ -200,8 +200,8 @@ export default function Post() {
       <H2>A note on safety</H2>
       <P>
         Any tool that moves files in bulk is a tool that can ruin your day if it gets it wrong.
-        That is why the model here is propose-then-apply, never act-immediately, and why every
-        operation is recorded in a journal that makes <Code>undo --all</Code> always available.
+        That is why the model here is propose-then-apply, never act-immediately, and why
+        operations are recorded in a journal so <Code>undo --all</Code> can usually reverse them.
         FileMayor also refuses to touch protected system locations entirely. You can read more
         about that design in the <Code>Chevza Doctrine</Code>.
       </P>

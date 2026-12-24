@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     'cli file manager',
     'local-first',
     'privacy',
-    'reversible file operations',
+    'undoable file operations',
     'undo file moves',
     'directory cleaner',
     'duplicate finder',

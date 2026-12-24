@@ -55,10 +55,10 @@ const matrix = [
   { row: 'Primary function', fm: 'AI-planned bulk organisation + rollback', ma: 'Keyboard-driven dual-pane file manager' },
   { row: 'Bulk organisation', fm: '✓ Thousands of files, AI-curated', ma: '△ Manual — you drive every move' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', ma: '✗' },
-  { row: 'Rollback', fm: '✓ Full session journal · undo --all', ma: '✗' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --all', ma: '✗' },
   { row: 'Interface', fm: 'Command bar + plan review', ma: '✓ Fast dual-pane, fully keyboard-driven' },
   { row: 'Duplicate detection', fm: '✓ Content-hash deduplication', ma: '✗' },
-  { row: 'CLI access', fm: '✓ 15 commands, --json everywhere', ma: 'Scriptable via config / VFS' },
+  { row: 'CLI access', fm: '✓ 15 commands, --json on many', ma: 'Scriptable via config / VFS' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', ma: '✗' },
   { row: 'Best for', fm: 'Organising and curating folders at scale, safely', ma: 'Fast manual navigation and file manipulation' },
 ];
@@ -101,7 +101,7 @@ export default function VsMarta() {
               in the Norton Commander tradition, and beloved by people who want to fly
               through their filesystem by hand. FileMayor takes the opposite stance: rather
               than helping you move files faster, it figures out how a folder should be
-              organised and does it for you, reversibly.
+              organised and does it for you, with a journaled undo.
             </p>
           </div>
         </section>
@@ -185,7 +185,7 @@ export default function VsMarta() {
             <ul className="mt-8 space-y-4">
               {[
                 'Describe the goal once — FileMayor plans the entire reorganisation for you.',
-                'Every operation is reversible — Marta has no session-level undo for batched moves.',
+                'Operations are journaled for undo — Marta has no session-level undo for batched moves.',
                 'Content-hash dedupe and cross-platform support — beyond a dual-pane navigator’s scope.',
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-[15.5px] text-text-2">
@@ -246,7 +246,7 @@ export default function VsMarta() {
           <div className="container-prose max-w-3xl">
             <div className="section-label">The short answer</div>
             <p className="mt-6 text-[16.5px] leading-relaxed text-text-2">
-              Marta for fast manual navigation. FileMayor for automated, reversible bulk
+              Marta for fast manual navigation. FileMayor for automated, journaled bulk
               organisation. They cover different jobs — keep both.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">

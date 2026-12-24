@@ -158,13 +158,13 @@ export default function SecurityPage() {
               {[
                 {
                   label: 'File contents',
-                  policy: 'Never transmitted.',
-                  detail: 'File contents — text, images, binaries — are read locally for metadata extraction and are never sent to any remote service, including the AI provider.',
+                  policy: 'Not sent by default.',
+                  detail: 'File contents are read locally for metadata extraction. They are sent to the AI provider only if you turn on “Read inside documents”, in which case document excerpts may be included.',
                 },
                 {
                   label: 'File metadata',
                   policy: 'Sent to AI provider when you request AI assistance.',
-                  detail: 'Names, sizes, paths, extensions, and modification dates may be included in prompts to the configured AI provider. This data is subject to the AI provider\'s data retention policy.',
+                  detail: 'Names, sizes, paths, extensions, modification dates, and any SOP text you provide may be included in prompts to the configured AI provider. This data is subject to the AI provider\'s data retention policy.',
                 },
                 {
                   label: 'License keys',
@@ -179,7 +179,7 @@ export default function SecurityPage() {
                 {
                   label: 'Usage analytics',
                   policy: 'Aggregated, anonymous, opt-out.',
-                  detail: 'The web properties use Vercel Analytics for aggregated page-view data. No personal identifiers are collected. The desktop application does not transmit telemetry.',
+                  detail: 'The web properties use Vercel Analytics for aggregated page-view data. No personal identifiers are collected. The CLI sends one anonymous version-and-command ping per version (disable with FILEMAYOR_NO_TELEMETRY=1).',
                 },
               ].map(({ label, policy, detail }) => (
                 <div key={label} className="rounded-xl border border-border bg-surface p-5">
@@ -203,8 +203,8 @@ export default function SecurityPage() {
             </h2>
             <p className="mt-6 max-w-3xl text-[16px] leading-relaxed text-text-2">
               The Chevza Doctrine is the architectural principle that no single component
-              both validates and executes filesystem operations. Every plan produced by the
-              AI passes through six independent control layers before any file is touched.
+              both validates and executes filesystem operations. Plans produced by the
+              AI are designed to pass through six control layers before any file is touched.
               Each layer has a single defined responsibility and a distinct failure mode.
             </p>
 
@@ -246,30 +246,30 @@ export default function SecurityPage() {
           <div className="container-prose max-w-3xl">
             <div className="section-label">Dependency security</div>
             <h2 className="font-display text-[clamp(28px,3.5vw,40px)] font-normal leading-tight tracking-tight">
-              Runtime dependencies: {site.metrics.runtimeVulns} known vulnerabilities.
+              Runtime dependencies.
             </h2>
             <p className="mt-6 text-[16px] leading-relaxed text-text-2">
-              {site.name} ships four runtime dependencies to user machines:{' '}
+              {site.name} ships a small number of runtime dependencies to user machines, including{' '}
               <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">electron-updater</code>,{' '}
               <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">tar</code>,{' '}
               <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">yauzl</code>, and{' '}
               <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">framer-motion</code>.
-              At their pinned versions, none have published advisories in the GitHub Advisory Database or npm audit.
+              We check them against the GitHub Advisory Database and npm audit.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-text-2">
               Build-time tooling (Electron, Vite, esbuild, TypeScript) runs only on the build machine
               and is not shipped to users. Advisories against build tools are monitored and patched
-              as part of routine maintenance; they are not counted in the runtime metric.
+              as part of routine maintenance; they are not part of the shipped runtime.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-text-2">
-              This metric is verified on every release. You may reproduce it independently:
+              You can check the current state independently:
             </p>
             <pre className="mt-4 overflow-x-auto rounded-xl border border-border bg-surface p-4 font-mono text-[13px]">
               <code>npm audit --production</code>
             </pre>
             <p className="mt-4 text-[14px] leading-relaxed text-text-3">
-              If a runtime advisory is published against a pinned dependency, this page and the
-              homepage metric are updated on the same business day as the patched release.
+              If a runtime advisory is published against a pinned dependency, we aim to ship a
+              patched release promptly.
             </p>
           </div>
         </section>
@@ -316,8 +316,8 @@ export default function SecurityPage() {
             <p className="mt-6 text-[16px] leading-relaxed text-text-2">
               {site.name} has not undergone third-party security audit at the time of writing.
               A formal audit is on the product roadmap and this page will be updated when complete.
-              The {site.metrics.testsPassing}-test suite covers all six Doctrine layers
-              extensively — including boundary conditions, recovery paths, and adversarial inputs.
+              An automated test suite covers the Doctrine layers, but the current beta has known
+              defects in execution and recovery paths.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-text-2">
               The Chevza Doctrine is an architectural control, not a compliance certification.

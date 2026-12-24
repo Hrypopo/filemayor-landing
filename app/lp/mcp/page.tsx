@@ -6,7 +6,7 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'FileMayor for Claude — Clean your folders from chat',
   description:
-    'Add FileMayor to Claude Desktop, Claude Code, or Cursor in 30 seconds. Tell Claude to organise your filesystem. Every move is reversible.',
+    'Add FileMayor to Claude Desktop, Claude Code, or Cursor in 30 seconds. Tell Claude to organise your filesystem. Moves are journaled for undo.',
   robots: { index: false, follow: false },
 };
 
@@ -14,11 +14,11 @@ const steps = [
   { n: '01', title: 'Add one entry to your config', code: `{\n  "mcpServers": {\n    "filemayor": {\n      "command": "npx",\n      "args": ["-y", "filemayor-mcp"]\n    }\n  }\n}` },
   { n: '02', title: 'Restart Claude', body: 'Claude Desktop or Claude Code picks up the FileMayor tools on next launch. No API keys. No accounts.' },
   { n: '03', title: 'Ask in plain English', body: '"Clean up my Downloads", "Dedupe this folder", "Archive anything older than a year." Claude plans it, FileMayor executes it safely.' },
-  { n: '04', title: 'Undo if you want', body: 'Every move is journaled. One command — filemayor undo --all — reverses the entire session.' },
+  { n: '04', title: 'Undo if you want', body: 'Moves are journaled. One command — filemayor undo --all — is designed to reverse the session.' },
 ];
 
 const proof = [
-  'Files never leave your machine',
+  'Files stay on your machine',
   'Nothing runs without your approval',
   'Full session undo, any time',
   'Works with Claude Code, Claude Desktop, Cursor, Zed',
@@ -54,7 +54,7 @@ export default function LPMCPPage() {
           <p className="mt-7 text-[18px] leading-relaxed text-text-2">
             One config entry and Claude Desktop, Claude Code, or Cursor can diagnose
             your folders, propose a plan, and execute it — with FileMayor running
-            underneath so nothing irreversible ever happens.
+            underneath, journaling moves so they can usually be undone.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link href="/download" className="btn btn-primary">

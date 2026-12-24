@@ -6,9 +6,9 @@ import { Footer } from '@/components/Footer';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'FileMayor — Organizador de arquivos com IA, gratuito e reversível',
+  title: 'FileMayor — Organizador de arquivos com IA, gratuito, com desfazer',
   description:
-    'FileMayor organiza suas pastas com um plano de IA que você aprova primeiro — e um diário que torna cada operação reversível. Gratuito no Mac, Windows e Linux.',
+    'FileMayor organiza suas pastas com um plano de IA que você aprova primeiro — e um diário projetado para permitir desfazer as operações. Gratuito no Mac, Windows e Linux.',
   alternates: {
     canonical: 'https://filemayor.com/pt',
     languages: { 'en': 'https://filemayor.com', 'fr': 'https://filemayor.com/fr', 'pt': 'https://filemayor.com/pt' },
@@ -27,8 +27,8 @@ const features = [
     cmd: 'filemayor cure ~/Downloads',
   },
   {
-    title: 'Desfazer total',
-    body: 'Cada operação é registrada em um diário. Um único comando desfaz toda uma sessão — mesmo após uma queda do sistema. Seus arquivos voltam exatamente ao lugar original.',
+    title: 'Desfazer com diário',
+    body: 'As operações são registradas em um diário. Um único comando é projetado para desfazer uma sessão. No beta, o desfazer não é garantido.',
     cmd: 'filemayor undo --all',
   },
   {
@@ -41,11 +41,11 @@ const features = [
 const faqs = [
   {
     q: 'O FileMayor envia meus arquivos para a nuvem?',
-    a: 'Não. O motor roda inteiramente na sua máquina. Somente metadados (nomes, tamanhos, caminhos) são enviados ao provedor de IA quando você usa os comandos de IA. O conteúdo dos seus arquivos nunca sai do seu computador.',
+    a: 'Não. O motor roda inteiramente na sua máquina. Somente metadados (nomes, tamanhos, caminhos) são enviados ao provedor de IA quando você usa os comandos de IA. O conteúdo dos arquivos só é enviado se você ativar “Ler dentro dos documentos”. A CLI também envia um ping anônimo de versão (pode ser desativado).',
   },
   {
     q: 'E se eu mudar de ideia depois de organizar?',
-    a: 'Digite `filemayor undo --all`. Cada movimentação é registrada num diário write-ahead que sobrevive a quedas do sistema. Tudo volta exatamente ao lugar de origem.',
+    a: 'Digite `filemayor undo --all`. As movimentações são registradas num diário write-ahead, o que normalmente permite desfazê-las. No beta, o desfazer não é garantido.',
   },
   {
     q: 'É realmente gratuito?',
@@ -67,7 +67,7 @@ export default function PtPage() {
             '@context': 'https://schema.org',
             '@type': 'SoftwareApplication',
             name: site.name,
-            description: 'Organizador de arquivos com IA, gratuito e reversível.',
+            description: 'Organizador de arquivos com IA, gratuito, com desfazer via diário.',
             url: 'https://filemayor.com/pt',
             applicationCategory: 'UtilitiesApplication',
             operatingSystem: 'Windows, macOS, Linux',
@@ -104,7 +104,7 @@ export default function PtPage() {
               npm install -g filemayor
             </code>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-              {['Sempre gratuito', 'Nenhum dado na nuvem', 'Desfazer total', 'Mac · Windows · Linux'].map((p) => (
+              {['Sempre gratuito', 'Arquivos no seu computador', 'Desfazer com diário', 'Mac · Windows · Linux'].map((p) => (
                 <li key={p} className="flex items-center gap-2 font-mono text-[12px] text-text-3">
                   <span className="size-1.5 rounded-full bg-accent" aria-hidden />
                   {p}
@@ -150,7 +150,7 @@ export default function PtPage() {
             <p className="mt-6 text-lg leading-relaxed text-text-2">
               Adicione uma entrada na sua config MCP e o Claude Desktop ou Claude Code
               pode diagnosticar suas pastas, propor um plano e executá-lo — com
-              FileMayor como camada de segurança. Tudo é registrado e reversível.
+              FileMayor como camada de segurança. As operações são registradas para permitir desfazer.
             </p>
             <pre className="mt-6 overflow-x-auto rounded-xl border border-border bg-surface p-4 font-mono text-[13px] leading-relaxed text-text-2">
               <code>{`{

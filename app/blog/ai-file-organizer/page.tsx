@@ -112,7 +112,7 @@ export default function Post() {
           Several AI file organizers upload your filenames, paths, or file previews to
           cloud services for analysis. For personal or professional documents, this raises
           real privacy questions. Tools that process everything locally — sending only
-          metadata to an AI API if needed, never file contents — are meaningfully safer.
+          metadata to an AI API by default, not file contents — are meaningfully safer.
         </P>
         <H3>Honest about what AI is doing</H3>
         <P>
@@ -131,11 +131,11 @@ export default function Post() {
           The Curative Triad — <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">explain → cure → apply</code> — separates
           diagnosis, planning, and execution into three distinct steps. The AI produces a
           plan. You review it. You apply it. Nothing moves during the planning phase.
-          Everything that moves during the apply phase is recorded in a journal that makes
-          <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --all</code> always available.
+          Everything that moves during the apply phase is recorded in a journal so that
+          <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --all</code> can usually reverse it (not guaranteed in the current beta).
         </P>
         <P>
-          File contents never leave your machine. File metadata — names, sizes, paths,
+          File contents are sent only if you turn on &ldquo;Read inside documents&rdquo;. File metadata — names, sizes, paths,
           dates — may be sent to the configured AI provider when you request AI analysis,
           and that is disclosed clearly. The Chevza Doctrine sits between the AI plan and
           your filesystem: six independent layers that check for destructive operation

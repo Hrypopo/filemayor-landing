@@ -7,7 +7,7 @@ const articleSchema = {
   '@type': 'Article',
   headline: 'How to automate the PARA method (Projects, Areas, Resources, Archives)',
   description:
-    'The PARA method organizes everything by actionability, not file type — but maintaining it by hand is the hard part. Here is how to automate PARA on your filesystem with one command, reversibly.',
+    'The PARA method organizes everything by actionability, not file type — but maintaining it by hand is the hard part. Here is how to automate PARA on your filesystem with one undoable command.',
   datePublished: '2026-06-28',
   dateModified: '2026-06-28',
   author: { '@type': 'Person', name: 'Lehlohonolo Goodwill Nchefu' },
@@ -57,7 +57,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 3,
       name: 'Review and apply',
-      text: 'Run "filemayor apply" to execute the plan. Every move is journaled before it happens, and active code or project folders move intact.',
+      text: 'Run "filemayor apply" to execute the plan. Moves are journaled for undo, and active code or project folders move intact.',
     },
     {
       '@type': 'HowToStep',
@@ -85,7 +85,7 @@ const faqSchema = {
       name: 'Can you automate the PARA method?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Partly, and the part you can automate is the part people hate doing. FileMayor automates PARA for your filesystem: it scaffolds the four folders, sorts files into them by actionability signals (recency, file type, folder names, project markers), and auto-archives anything you have not touched in months. Every move is reversible. The semantic judgement calls are still yours to confirm.',
+        text: 'Partly, and the part you can automate is the part people hate doing. FileMayor automates PARA for your filesystem: it scaffolds the four folders, sorts files into them by actionability signals (recency, file type, folder names, project markers), and auto-archives anything you have not touched in months. Moves are journaled for undo. The semantic judgement calls are still yours to confirm.',
       },
     },
     {
@@ -102,7 +102,7 @@ const faqSchema = {
 export const metadata: Metadata = {
   title: 'How to automate the PARA method',
   description:
-    'PARA organizes by actionability, not file type — but the upkeep is the hard part. Automate it on your files with one reversible FileMayor command.',
+    'PARA organizes by actionability, not file type — but the upkeep is the hard part. Automate it on your files with one undoable FileMayor command.',
   alternates: { canonical: '/blog/automate-para-method' },
 };
 
@@ -179,8 +179,8 @@ export default function Post() {
         <H2>Automating PARA with FileMayor</H2>
         <P>
           FileMayor is a free, local-first file organizer that builds PARA into the engine. It
-          never sends your file contents anywhere, and every move it makes is journaled so a
-          single command reverses the whole session.
+          does not send file contents unless you opt in, and its moves are journaled so a
+          single command can usually reverse the session.
         </P>
 
         <H3>1. Scaffold the structure</H3>
@@ -212,7 +212,7 @@ export default function Post() {
   old-receipts.zip      →  Archives/             (not modified in 19 months)
   swipe-file.pdf        →  Resources/reference/  (matched "reference")
 
-  Review the plan, then run 'filemayor apply' to execute (reversible).`}</Pre>
+  Review the plan, then run 'filemayor apply' to execute (journaled for undo).`}</Pre>
         <P>
           The logic is intent-first: if you already filed something under{' '}
           <Code>finances/</Code> or <Code>templates/</Code>, FileMayor honors that meaning instead
@@ -230,8 +230,8 @@ $ filemayor undo        # changed your mind? reverse the whole session`}</Pre>
         <P>
           Active code and project folders (anything with a <Code>.git</Code>,{' '}
           <Code>package.json</Code>, or similar marker) move <em>intact</em> into Projects — never
-          shredded file by file. And because every move is written to a journal first,{' '}
-          <Code>filemayor undo</Code> always has your back.
+          shredded file by file. And because moves are written to a journal,{' '}
+          <Code>filemayor undo</Code> can usually reverse them.
         </P>
 
         <H2>Deterministic vs. semantic PARA</H2>
@@ -249,7 +249,7 @@ $ filemayor undo        # changed your mind? reverse the whole session`}</Pre>
             <strong>Semantic</strong> — when you use FileMayor through{' '}
             <Link href="/mcp" className="text-accent underline underline-offset-4">Claude via the MCP server</Link>,
             the AI reasons about true actionability per file and proposes the buckets, then hands
-            the moves to the same reversible engine. You confirm; it applies.
+            the moves to the same journaled engine. You confirm; it applies.
           </Li>
         </Ul>
 

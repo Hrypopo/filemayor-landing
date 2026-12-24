@@ -16,8 +16,8 @@ const snippet = `{
 }`;
 
 const benefits = [
-  'Nothing leaves your machine',
-  'Every move is reversible',
+  'Files stay on your machine',
+  'Moves journaled for undo',
   'Ask in plain English',
   'Works with Claude Code Skill',
 ];
@@ -52,8 +52,8 @@ export function MCPSection() {
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-text-2 md:text-lg">
               One config entry and Claude Desktop, Claude Code, or Cursor can audit your
-              folders, propose a plan, and apply it — while FileMayor keeps a full record
-              of every move so you can take it all back.
+              folders, propose a plan, and apply it — while FileMayor journals its moves
+              so you can usually take them back.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">

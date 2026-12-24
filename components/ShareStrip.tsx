@@ -16,12 +16,12 @@ const channels = [
   {
     key: 'hn',
     label: 'Hacker News',
-    href: `https://news.ycombinator.com/submitlink?u=${encodeURIComponent(SHARE_URL)}&t=${encodeURIComponent('FileMayor – AI file organiser with plan-first + full undo')}`,
+    href: `https://news.ycombinator.com/submitlink?u=${encodeURIComponent(SHARE_URL)}&t=${encodeURIComponent('FileMayor – AI file organiser with plan-first + undo journal')}`,
   },
   {
     key: 'reddit',
     label: 'Reddit',
-    href: `https://www.reddit.com/submit?url=${encodeURIComponent(SHARE_URL)}&title=${encodeURIComponent('FileMayor – AI file organiser with plan-first + full undo (free, local-only)')}`,
+    href: `https://www.reddit.com/submit?url=${encodeURIComponent(SHARE_URL)}&title=${encodeURIComponent('FileMayor – AI file organiser with plan-first + undo journal (free, local-first)')}`,
   },
 ];
 

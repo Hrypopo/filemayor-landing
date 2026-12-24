@@ -40,7 +40,7 @@ const steps: Step[] = [
     verb: 'scan',
     cmd: 'filemayor scan ~/Downloads',
     caption:
-      'Read the directory. No moves yet — no cloud, no permission prompts beyond reading. The CLI takes 1.4 seconds on 1,248 files.',
+      'Read the directory. No moves yet — no permission prompts beyond reading. The CLI takes 1.4 seconds on 1,248 files.',
     body: (
       <>
         <div className="text-text-2">Scanned 1,248 files (4.2 GB) in 1.4s</div>
@@ -60,7 +60,7 @@ const steps: Step[] = [
     verb: 'explain',
     cmd: 'filemayor explain ~/Downloads',
     caption:
-      'Diagnose the actual problem. A 0–100 health score plus a plain-English issue list. Still no moves, still no upload, still no risk.',
+      'Diagnose the actual problem. A 0–100 health score plus a plain-English issue list. Still no moves.',
     body: (
       <>
         <div className="text-accent">FILEMAYOR DIAGNOSIS</div>
@@ -108,7 +108,7 @@ const steps: Step[] = [
     verb: 'apply',
     cmd: 'filemayor apply',
     caption:
-      'Execute reversibly. Every move written to a session journal in your workspace. Sub-second per category. Six security layers between the plan and your filesystem.',
+      'Execute with a journal. Moves are written to a session journal in your workspace so they can usually be undone. Safety checks sit between the plan and your filesystem.',
     body: (
       <>
         <Row k="[1/4] Screenshots" v="63 moved   ✓" color="text-ok" />
@@ -155,11 +155,11 @@ export function RealOutput() {
       <div className="container-prose">
         <div className="section-label">What happens when you run it?</div>
         <h2 id="run-heading" className="h-display text-[clamp(36px,5vw,56px)]">
-          Five verbs. Real output.
+          Five verbs. Example output.
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-2 md:text-lg">
-          No screenshots. No mocks. The output below is what FileMayor prints today, in the
-          order you would type the commands.
+          The examples below are illustrative — they show the shape of what FileMayor prints, in the
+          order you would type the commands. Your numbers will differ.
         </p>
 
         <motion.div
@@ -237,7 +237,7 @@ export function RealOutput() {
         </ol>
 
         <p className="mt-10 max-w-2xl text-[14px] text-text-3">
-          The same five verbs work on the desktop app and the PWA. Same engine, three skins.
+          The same five verbs are available in the desktop app.
         </p>
       </div>
     </section>

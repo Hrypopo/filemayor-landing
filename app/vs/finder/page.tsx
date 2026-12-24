@@ -6,7 +6,7 @@ import { Footer } from '@/components/Footer';
 export const metadata: Metadata = {
   title: 'FileMayor vs macOS Finder for file organisation',
   description:
-    'Finder is fine for individual files. FileMayor handles the folders you have been ignoring for years — with AI planning, bulk operations, and a full undo.',
+    'Finder is fine for individual files. FileMayor handles the folders you have been ignoring for years — with AI planning, bulk operations, and a journaled undo.',
   alternates: { canonical: '/vs/finder' },
 };
 
@@ -50,7 +50,7 @@ export default function VsFinderPage() {
               Finder is the right tool for navigating your filesystem and moving individual items.
               It is the wrong tool for the folder that has been silently accumulating for three years.
               FileMayor handles the bulk work — with an AI that diagnoses the structure, a plan you
-              approve before anything moves, and a full undo if you change your mind.
+              approve before anything moves, and a journaled undo if you change your mind.
             </p>
           </div>
         </section>

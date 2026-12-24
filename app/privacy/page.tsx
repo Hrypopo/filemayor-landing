@@ -6,7 +6,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy',
-  description: `${site.name}'s privacy policy. Files never leave your machine.`,
+  description: `${site.name}'s privacy policy. What stays on your machine, and what AI features send.`,
   alternates: { canonical: '/privacy' },
 };
 
@@ -19,14 +19,14 @@ export default function PrivacyPage() {
           <div className="container-prose max-w-prose">
             <div className="section-label">Privacy</div>
             <h1 className="h-display text-[clamp(40px,6vw,72px)]">
-              Files never leave your machine.
+              Your files stay on your machine.
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-text-2">
               {site.name} is a local-first application. The core engine runs entirely on
               your computer. The optional AI features in the Curative Triad call out to a
-              configured AI provider with file metadata only — never file contents, and
-              only when you explicitly invoke them. Disable AI entirely and the rest of
-              the product still works.
+              configured AI provider with file names, sizes, paths and any SOP text you provide.
+              File contents are sent only if you turn on &ldquo;Read inside documents&rdquo;.
+              The CLI also sends an anonymous usage ping (details below).
             </p>
 
             <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.14em] text-text-3">
@@ -44,11 +44,11 @@ export default function PrivacyPage() {
               <ul className="mt-5 space-y-2.5 text-[15.5px] leading-relaxed">
                 <li className="flex gap-3">
                   <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>File contents. Not by the desktop app, not by the CLI, not by the PWA.</span>
+                  <span>File contents, unless you turn on &ldquo;Read inside documents&rdquo; for AI features.</span>
                 </li>
                 <li className="flex gap-3">
                   <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>Telemetry. There is no usage tracker inside the desktop app or the CLI.</span>
+                  <span>Detailed usage tracking. The CLI sends only the anonymous version ping described below.</span>
                 </li>
                 <li className="flex gap-3">
                   <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
@@ -139,16 +139,16 @@ export default function PrivacyPage() {
                 </li>
                 <li className="flex gap-3">
                   <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>Your prompt text, when you provide one.</span>
+                  <span>Your prompt text and SOP text, when you provide them.</span>
                 </li>
               </ul>
               <p className="mt-4 text-[15.5px] leading-relaxed">
-                What this <strong className="text-text">never</strong> includes:
+                What this does not include by default:
               </p>
               <ul className="mt-4 space-y-2 text-[15.5px] leading-relaxed">
                 <li className="flex gap-3">
                   <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>The contents of any file.</span>
+                  <span>The contents of any file — unless you turn on &ldquo;Read inside documents&rdquo;, in which case excerpts of document text may be sent.</span>
                 </li>
                 <li className="flex gap-3">
                   <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
@@ -156,10 +156,10 @@ export default function PrivacyPage() {
                 </li>
               </ul>
               <p className="mt-4 text-[15.5px] leading-relaxed">
-                The AI provider's own privacy policy applies to the metadata they receive.
+                The AI provider's own privacy policy applies to the data they receive.
                 You can disable AI features entirely in settings or by setting{' '}
                 <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">FILEMAYOR_AI=off</code> in
-                your environment. The non-AI commands (
+                your environment (in the current beta this switch may not block every AI request — see known issues). The non-AI commands (
                 <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">scan</code>,{' '}
                 <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">organize</code>,{' '}
                 <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">clean</code>,{' '}

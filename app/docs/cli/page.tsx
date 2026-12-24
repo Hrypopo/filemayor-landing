@@ -42,7 +42,7 @@ const triad: Command[] = [
     description:
       'AI health diagnosis. Returns a 0–100 score plus a plain-English issue list (screenshot clutter, dupe installers, stale archives). Read-only.',
     example: 'filemayor explain ~/Downloads',
-    notes: 'Sends file metadata to the configured AI provider. No file contents.',
+    notes: 'Sends file metadata to the configured AI provider. No file contents unless you turn on “Read inside documents”.',
   },
   {
     name: 'cure',
@@ -55,7 +55,7 @@ const triad: Command[] = [
     name: 'apply',
     signature: 'filemayor apply',
     description:
-      'Execute the most recent plan. Every move is journaled. Atomic per category — a failure in one category does not corrupt the others. Reversible with `filemayor undo`.',
+      'Execute the most recent plan. Moves are journaled. Atomic per category — a failure in one category is designed not to corrupt the others. Undo with `filemayor undo` (not guaranteed in the current beta).',
     example: 'filemayor apply',
   },
   {
@@ -199,7 +199,7 @@ export default function CliPage() {
               Fifteen verbs.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-text-2 md:text-xl">
-              The CLI is the canonical surface. Every command takes <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">--json</code> for shell integration. Requires Node.js ≥ 20.
+              The CLI is the canonical surface. Many commands take <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">--json</code> for shell integration. Requires Node.js ≥ 20.
             </p>
             <code className="mt-8 inline-block rounded-md border border-border bg-surface px-3 py-2 font-mono text-[14px] text-text">
               npm install -g filemayor

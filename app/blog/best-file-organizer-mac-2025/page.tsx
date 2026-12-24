@@ -78,7 +78,7 @@ export default function Post() {
       <P>
         FileMayor scans a directory, explains what it found in plain language, proposes a
         structured plan (sort, deduplicate, archive, flatten), and applies it only after you
-        approve — with every operation journaled so <Code>undo --all</Code> reverses the entire
+        approve — with operations journaled so <Code>undo --all</Code> is designed to reverse the
         session. It detects duplicates by content hash, runs on macOS, Windows, and Linux, and
         exposes a full CLI and an MCP server so AI assistants can drive it. Completely free —
         every feature included, no subscription.
@@ -146,7 +146,7 @@ export default function Post() {
 
       <H2>The honest summary</H2>
       <Ul>
-        <Li><strong>Reorganise messy folders in bulk, reversibly</strong> → FileMayor.</Li>
+        <Li><strong>Reorganise messy folders in bulk, with journaled undo</strong> → FileMayor.</Li>
         <Li><strong>Auto-file new arrivals with explicit rules on macOS</strong> → Hazel.</Li>
         <Li><strong>Reclaim system junk</strong> → CleanMyMac.</Li>
         <Li><strong>See where disk space went</strong> → GrandPerspective.</Li>

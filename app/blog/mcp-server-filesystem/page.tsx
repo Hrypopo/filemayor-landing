@@ -63,8 +63,8 @@ export default function Post() {
         <P>
           A purpose-built filesystem MCP server solves this by putting a safety layer between
           the model and your disk. The model can still scan, organize, deduplicate, and clean —
-          but every operation is journaled, system directories are blocked, and a single command
-          reverses anything.
+          but operations are journaled, system directories are blocked, and a single command
+          is designed to reverse them.
         </P>
 
         <H2>What a filesystem MCP server does differently</H2>
@@ -87,13 +87,13 @@ export default function Post() {
             the plan.
           </Li>
           <Li>
-            <strong>Write-ahead journal.</strong> Every move is recorded before it happens. A
-            single <Code>rollback</Code> call reverses the entire session, even if the process
-            crashed mid-apply.
+            <strong>Write-ahead journal.</strong> Moves are recorded so a
+            single <Code>rollback</Code> call is designed to reverse the session. Undo is not
+            guaranteed in the current beta.
           </Li>
           <Li>
-            <strong>No file contents egress.</strong> The server sends only metadata to the
-            model — names, sizes, paths, extensions. File contents never leave the machine.
+            <strong>No file contents egress.</strong> By default the server sends only metadata to the
+            model — names, sizes, paths, extensions. File contents are not sent unless you opt in.
           </Li>
         </Ul>
 

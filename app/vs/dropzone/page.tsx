@@ -63,8 +63,8 @@ const matrix = [
   { row: 'Interaction model', fm: 'Describe intent → AI plans → approve → apply → undo', dz: 'Drag files to destination droplets' },
   { row: 'Bulk operations', fm: '✓ Thousands of files, AI-curated', dz: '✗ One file / group at a time via drag' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', dz: '✗' },
-  { row: 'Rollback', fm: '✓ Full session journal · undo --all', dz: '✗' },
-  { row: 'CLI access', fm: '✓ 15 commands, --json everywhere', dz: '✗' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --all', dz: '✗' },
+  { row: 'CLI access', fm: '✓ 15 commands, --json on many', dz: '✗' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', dz: '✗' },
   { row: 'Custom automation', fm: 'Watch mode, scheduled scans, SOP scripts, cron', dz: 'Custom actions (Python / JS) per droplet' },
   { row: 'Best for', fm: 'Organising and curating folders at scale, safely', dz: 'Quick one-shot file routing to preset destinations' },
@@ -115,7 +115,7 @@ export default function VsDropzone() {
               destinations via drag-and-drop. It is fast for a specific workflow: you
               know where a file goes and want a shortcut to get it there. FileMayor
               works at a different scale — it handles thousands of files at once,
-              explains what it plans to do, and gives you a full undo if anything
+              explains what it plans to do, and gives you a journaled undo if anything
               goes wrong.
             </p>
           </div>
@@ -173,7 +173,7 @@ export default function VsDropzone() {
           <div className="container-prose max-w-3xl">
             <div className="section-label">When FileMayor is the right call</div>
             <h2 className="font-display text-[clamp(28px,3.5vw,40px)] font-normal leading-tight tracking-tight">
-              Bulk curation, AI-planned, reversible.
+              Bulk curation, AI-planned, journaled.
             </h2>
             <p className="mt-6 text-[16.5px] leading-relaxed text-text-2">
               The moment you are dealing with hundreds or thousands of files — the
@@ -181,7 +181,7 @@ export default function VsDropzone() {
               a long sprint, a media library that sprawls across drives — Dropzone&apos;s
               drag-and-drop model does not scale. FileMayor scans the entire tree,
               surfaces a diagnosis, proposes a structured cure, and applies it in a
-              single journaled session. Undo is always available.
+              single journaled session, designed to be undoable.
             </p>
             <p className="mt-4 text-[16.5px] leading-relaxed text-text-2">
               FileMayor also runs on Windows and Linux, exposes every operation as a
@@ -207,7 +207,7 @@ export default function VsDropzone() {
             <ul className="mt-8 space-y-4">
               {[
                 'Describe the goal in plain English — no droplets, no rules to write, no per-folder configuration.',
-                'Process an entire directory tree in one session, with every move journaled and reversible.',
+                'Process an entire directory tree in one session, with moves journaled for undo.',
                 'Use the same workflow on macOS, Windows, and Linux — or pipe the JSON output into any script.',
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-[15.5px] text-text-2">

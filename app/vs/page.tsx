@@ -50,7 +50,7 @@ const comparisons = [
   {
     slug: 'marta',
     name: 'Marta',
-    tagline: 'A fast keyboard-driven dual-pane manager vs automated, reversible organisation.',
+    tagline: 'A fast keyboard-driven dual-pane manager vs automated, journaled organisation.',
     verdict: 'Fly by hand, or let it plan the cleanup.',
   },
   {
@@ -62,7 +62,7 @@ const comparisons = [
   {
     slug: 'bash',
     name: 'Bash / shell scripts',
-    tagline: 'Handwritten scripts vs journaled, reversible operations with AI planning.',
+    tagline: 'Handwritten scripts vs journaled operations with AI planning.',
     verdict: 'Scripts break silently. FileMayor tells you what it will do first.',
   },
 ];

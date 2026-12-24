@@ -20,7 +20,7 @@ const pillars = [
   {
     n: '02',
     title: 'Reversibility is not a feature. It is the product.',
-    body: `The reason people don't clean up is not laziness. It's the cost of being wrong. A file moved to the wrong place — or a folder restructured in a way that breaks something downstream — is expensive to undo. So the rational response is to not touch it at all. FileMayor inverts this: the journal makes every session fully reversible, and undo --all costs exactly one command. When the cost of being wrong approaches zero, people act.`,
+    body: `The reason people don't clean up is not laziness. It's the cost of being wrong. A file moved to the wrong place — or a folder restructured in a way that breaks something downstream — is expensive to undo. So the rational response is to not touch it at all. FileMayor inverts this: the journal is designed to make a session undoable, and undo --all costs one command. When the cost of being wrong approaches zero, people act.`,
   },
   {
     n: '03',
@@ -30,7 +30,7 @@ const pillars = [
   {
     n: '04',
     title: 'Your files belong to you.',
-    body: `File contents never leave the machine. Not for analysis, not for training, not for any reason. The AI sees only what you'd see in a file listing: names, sizes, paths, extensions. That is enough to reason about structure. It is not enough to read your documents. This is a deliberate constraint, not a limitation.`,
+    body: `By default, file contents are not sent to the AI. It sees what you'd see in a file listing — names, sizes, paths, extensions — plus any SOP text you write. That is enough to reason about structure. File contents are sent only if you turn on “Read inside documents”.`,
   },
   {
     n: '05',

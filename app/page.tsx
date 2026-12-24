@@ -49,11 +49,11 @@ export default function HomePage() {
             installUrl: 'https://www.npmjs.com/package/filemayor',
             featureList: [
               'AI-powered folder diagnosis',
-              'Reversible file moves with rollback journal',
+              'File moves journaled for undo',
               'Duplicate file detection and removal',
               'MCP server for Claude Desktop and Cursor',
               'CLI interface for scripting and automation',
-              'Local-only execution — no file contents leave the machine',
+              'Local execution — AI planning sends file names and paths, not contents (unless you opt in)',
               'Cross-platform: Mac, Windows, Linux',
             ].join(', '),
             offers: [

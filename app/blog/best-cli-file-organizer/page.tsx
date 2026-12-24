@@ -122,12 +122,12 @@ export default function Post() {
           FileMayor takes a different approach: instead of rules you write, it generates a
           plan from your intent. You run <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor cure ~/Downloads --prompt &quot;sort by type, archive anything older than 6 months&quot;</code>,
           and it returns a structured plan. Nothing moves until you approve it. When you
-          apply, every operation is journaled and <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --all</code> reverses
-          the entire session.
+          apply, operations are journaled and <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --all</code> is designed to reverse
+          the session.
         </P>
         <P>
           The CLI has 15 commands covering scanning, duplicate detection, deduplication,
-          archiving, watching, and more. Every command supports <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">--json</code> for
+          archiving, watching, and more. Many commands support <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">--json</code> for
           scripting. It runs on macOS, Windows, and Linux, and exposes an MCP server so
           AI assistants can drive it programmatically.
         </P>
@@ -148,8 +148,8 @@ export default function Post() {
         </Pull>
         <P>
           fdupes and rmlint have no built-in undo. organize-tool has dry-run but no
-          rollback after the fact. FileMayor journals every operation before executing it,
-          which means undo is always available regardless of what went wrong.
+          rollback after the fact. FileMayor journals operations as it executes them,
+          which is designed to keep undo available even when something goes wrong (not yet guaranteed in the beta).
         </P>
         <P>
           For operations on important directories — a photo library, a project archive,

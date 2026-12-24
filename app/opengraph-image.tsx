@@ -12,10 +12,10 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 const stats: [string, string][] = [
-  ['25k+', 'installs'],
-  ['128', 'tests passing'],
-  ['0', 'runtime vulns'],
-  ['100%', 'free · reversible'],
+  ['Free', 'no subscription'],
+  ['3 OS', 'mac · win · linux'],
+  ['Plan', 'before any move'],
+  ['Beta', 'journaled undo'],
 ];
 
 const buckets = ['#38bdf8', '#f59e0b', '#34d399', '#a78bfa'];

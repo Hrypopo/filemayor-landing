@@ -43,7 +43,7 @@ const faqSchema = {
       name: 'Should I use Alfred or FileMayor?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Use Alfred for fast launching, clipboard history, snippets, and keystroke-triggered workflows. Use FileMayor when a folder needs real reorganisation — bulk sorting, deduplication, archiving — with an AI-generated plan and a full undo. They are complementary, not competing.',
+        text: 'Use Alfred for fast launching, clipboard history, snippets, and keystroke-triggered workflows. Use FileMayor when a folder needs real reorganisation — bulk sorting, deduplication, archiving — with an AI-generated plan and a journaled undo. They are complementary, not competing.',
       },
     },
   ],
@@ -55,9 +55,9 @@ const matrix = [
   { row: 'Primary function', fm: 'Filesystem organisation, bulk ops, AI planning', al: 'App launcher, search, clipboard, custom workflows' },
   { row: 'Bulk file organisation', fm: '✓ Thousands of files, AI-curated', al: '△ Workflow scripts only, no planning engine' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', al: '✗' },
-  { row: 'Rollback', fm: '✓ Full session journal · undo --all', al: '✗' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --all', al: '✗' },
   { row: 'App launching / search', fm: '✗ Filesystem command bar only', al: '✓ Core feature' },
-  { row: 'CLI access', fm: '✓ 15 commands, --json everywhere', al: 'Via workflows / shell scripts' },
+  { row: 'CLI access', fm: '✓ 15 commands, --json on many', al: 'Via workflows / shell scripts' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', al: '✗' },
   { row: 'Best for', fm: 'Organising and curating folders at scale, safely', al: 'Launching, searching, and keystroke automation' },
 ];
@@ -99,7 +99,7 @@ export default function VsAlfred() {
               Alfred is the reference Mac launcher — search, clipboard history, snippets,
               and a deep workflow system that power users love. FileMayor is not a launcher.
               It is a filesystem organiser: it scans a folder, plans a reorganisation with
-              AI, and applies it with a full undo. The overlap is small, and the two work
+              AI, and applies it with a journaled undo. The overlap is small, and the two work
               well side by side.
             </p>
           </div>
@@ -186,7 +186,7 @@ export default function VsAlfred() {
             <ul className="mt-8 space-y-4">
               {[
                 'Describe the goal in plain English instead of scripting a workflow per file type.',
-                'Process an entire directory tree in one reversible session — every move journaled.',
+                'Process an entire directory tree in one session — moves journaled for undo.',
                 'Run the same workflow on Windows and Linux, or pipe JSON output into any automation.',
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-[15.5px] text-text-2">

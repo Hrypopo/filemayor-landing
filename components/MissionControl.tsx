@@ -12,8 +12,7 @@ import {
 import { Reveal } from './Reveal';
 
 const stats = [
-  { k: 'Reversible moves', v: 14892, format: (n: number) => Math.round(n).toLocaleString(), sub: 'all journaled · undo any' },
-  { k: 'Files categorized', v: 128441, format: (n: number) => Math.round(n).toLocaleString(), sub: 'last 30 days' },
+  { k: 'Cures pending', v: 4, format: (n: number) => Math.round(n).toLocaleString(), sub: 'awaiting your review' },
   { k: 'Security layers', v: 6, format: (n: number) => `${Math.round(n)} / 6`, sub: 'Chevza Doctrine green' },
 ];
 
@@ -69,7 +68,7 @@ export function MissionControl() {
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-2 md:text-lg">
             Active folder, recent activity, and security status on one screen. Diagnose, cure,
-            apply, and undo are one keystroke each.
+            apply, and undo are one keystroke each. Illustrative mockup.
           </p>
         </Reveal>
 
