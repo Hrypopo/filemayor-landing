@@ -12,10 +12,10 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 const stats: [string, string][] = [
-  ['Free', 'no subscription'],
-  ['3 OS', 'mac · win · linux'],
-  ['Plan', 'before any move'],
-  ['Beta', 'journaled undo'],
+  ['Scan', 'locally'],
+  ['Plan', 'with PARA'],
+  ['Review', 'moves'],
+  ['Undo', 'by session'],
 ];
 
 const buckets = ['#38bdf8', '#f59e0b', '#34d399', '#a78bfa'];
@@ -103,9 +103,7 @@ export default async function OpenGraphImage() {
               lineHeight: 1.45, color: '#a8a59e', maxWidth: 760,
             }}
           >
-            Shows you the plan before it moves a thing — then undoes the whole
-            session with one command. Mac · Windows · Linux.
-          </p>
+            Scan folders locally, preview a PARA layout or request an AI plan.</p>
           {/* PARA bucket colour bar */}
           <div style={{ display: 'flex', gap: 10, marginTop: 34 }}>
             {buckets.map((c) => (

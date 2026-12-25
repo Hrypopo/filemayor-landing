@@ -62,12 +62,12 @@ const matrix = [
   { row: 'Pricing', fm: 'Free', cmm: '$39.95/yr or $9.99/mo (MacPaw)' },
   { row: 'Primary function', fm: 'Filesystem organisation, bulk ops, AI planning', cmm: 'System junk removal, app uninstaller, malware scan' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', cmm: '✗' },
-  { row: 'Rollback', fm: '✓ Session journal · undo --all', cmm: '✗ No undo for cleaned files' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --session SESSION_ID', cmm: '✗ No undo for cleaned files' },
   { row: 'File organisation', fm: '✓ Sort, move, rename, dedupe at scale', cmm: '△ Limited — focuses on system files, not user folders' },
   { row: 'CLI access', fm: '✓ 15 commands, --json on many', cmm: '✗' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', cmm: '✗' },
   { row: 'Safety architecture', fm: 'Chevza Doctrine — 6-layer hardened runtime', cmm: 'Standard app sandboxing' },
-  { row: 'Telemetry', fm: '✓ None', cmm: 'Usage analytics (opt-out available)' },
+  { row: 'Telemetry', fm: 'CLI usage ping · opt out available', cmm: 'Usage analytics (opt-out available)' },
   { row: 'Best for', fm: 'Organising folders, managing projects, AI-driven curation', cmm: 'Freeing disk space, removing app leftovers, quick system scan' },
 ];
 
@@ -204,7 +204,7 @@ export default function VsCleanMyMac() {
             <ul className="mt-8 space-y-4">
               {[
                 'No guesswork — FileMayor explains every proposed change before touching a file.',
-                'Mistakes are usually undoable — the session journal lets undo --all reverse moves.',
+                'Mistakes are usually undoable — the session journal lets undo --session SESSION_ID reverse moves.',
                 'Works where you work — macOS, Windows, Linux, and inside your AI assistant via MCP.',
               ].map((item) => (
                 <li key={item} className="flex gap-3 text-[15.5px] text-text-2">
@@ -246,7 +246,7 @@ export default function VsCleanMyMac() {
 
   Apply? [y/N] y
 
-  ✓ 3,847 operations journaled. Run \`filemayor undo --all\` to reverse.`}</code>
+  Example · 3,847 operations journaled. Run \`filemayor undo --session SESSION_ID\` to reverse.`}</code>
             </pre>
           </div>
         </section>

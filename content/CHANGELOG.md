@@ -2,6 +2,13 @@
 
 All notable changes to FileMayor will be documented in this file.
 
+## Unreleased
+
+- Require reviewed plan IDs for CLI apply and SOP filing. Honor dry runs and selected steps.
+- Preview cleanup, deduplication and category sorting by default. Check session scope before undo.
+- Validate AI proposals against the selected folder, separate the inventory from the prompt and honor the AI opt-out.
+- Include the shared engine in the MCP package and test both installed stdio entry points.
+
 ## [4.3.2] — 2026-12-11
 
 ### 🔧 Diagnostics

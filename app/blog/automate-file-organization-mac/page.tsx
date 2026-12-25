@@ -61,7 +61,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 4,
       name: 'Review and apply the plan',
-      text: 'Run "filemayor apply" to execute the plan. Moves are written to a journal so they can usually be undone.',
+      text: 'Run "filemayor apply --plan PLAN_ID" to execute the plan. Moves are written to a journal so they can usually be undone.',
     },
     {
       '@type': 'HowToStep',
@@ -155,7 +155,7 @@ export default function Post() {
           FileMayor works this way. You run <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor cure ~/Downloads</code> and it
           returns a structured plan: which files go where, which duplicates to remove,
           which stale items to archive. Nothing moves until you approve. And when you
-          apply, operations are journaled so <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --all</code> can usually reverse
+          apply, operations are journaled so <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --session SESSION_ID</code> can usually reverse
           the session if the plan was wrong about something.
         </P>
         <P>

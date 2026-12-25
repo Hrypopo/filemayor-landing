@@ -6,6 +6,7 @@
   "homepage": "https://filemayor.com",
   "scripts": {
     "dev": "next dev",
+    "test": "node --test tests/*.test.cjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

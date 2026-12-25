@@ -102,7 +102,7 @@ export const Scene5Undo: React.FC = () => {
           />
         ))}
       </ThreeCanvas>
-      <TypedMono text="filemayor undo --all" start={12} charsPerFrame={1} center bottom={210} />
+      <TypedMono text="filemayor undo --session SESSION_ID" start={12} charsPerFrame={1} center bottom={210} />
       <SerifLines
         lines={['Every operation reversible.', 'Always.']}
         start={120}

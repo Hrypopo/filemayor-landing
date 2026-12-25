@@ -1,15 +1,8 @@
-import { site } from '@/lib/site';
-
-/**
- * Slim credibility strip directly under the hero — specific numbers and
- * recognizable client names, one glance. Static (from site.ts) so it renders
- * instantly with zero layout shift; the live-counting ProofStrip lower on the
- * page carries the animated versions.
- */
-
 const stats: [string, string][] = [
-  [`${site.metrics.securityLayers}`, 'safety layers'],
-  [`${site.metrics.locales}`, 'locales'],
+  ['Desktop', 'Mac, Windows, Linux'],
+  ['CLI', 'scriptable inventory'],
+  ['PARA', 'offline planning'],
+  ['MCP', 'agent tools'],
 ];
 
 export function HeroProof() {
@@ -27,9 +20,7 @@ export function HeroProof() {
           ))}
         </div>
         <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-text-3">
-          Runs in <span className="text-text-2">Claude Desktop</span> ·{' '}
-          <span className="text-text-2">Cursor</span> ·{' '}
-          <span className="text-text-2">Zed</span> — via MCP
+          Preview a folder before moving files.
         </p>
       </div>
     </section>

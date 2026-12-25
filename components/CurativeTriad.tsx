@@ -13,7 +13,7 @@ const steps = [
   },
   {
     n: '03 · Apply',
-    cmd: 'filemayor apply',
+    cmd: 'filemayor apply --plan PLAN_ID',
     title: 'Execute. Journaled.',
     desc: 'Moves are journaled so they can usually be undone with one command. Undo is not guaranteed in the current beta.',
   },

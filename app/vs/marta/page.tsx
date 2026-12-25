@@ -55,7 +55,7 @@ const matrix = [
   { row: 'Primary function', fm: 'AI-planned bulk organisation + rollback', ma: 'Keyboard-driven dual-pane file manager' },
   { row: 'Bulk organisation', fm: '✓ Thousands of files, AI-curated', ma: '△ Manual — you drive every move' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', ma: '✗' },
-  { row: 'Rollback', fm: '✓ Session journal · undo --all', ma: '✗' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --session SESSION_ID', ma: '✗' },
   { row: 'Interface', fm: 'Command bar + plan review', ma: '✓ Fast dual-pane, fully keyboard-driven' },
   { row: 'Duplicate detection', fm: '✓ Content-hash deduplication', ma: '✗' },
   { row: 'CLI access', fm: '✓ 15 commands, --json on many', ma: 'Scriptable via config / VFS' },
@@ -161,7 +161,7 @@ export default function VsMarta() {
               and execute. That is fine for ten files and exhausting for ten thousand.
               FileMayor scans the whole tree, explains what it found, proposes a structured
               cure, and applies it in a single journaled session that{' '}
-              <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">undo --all</code>{' '}
+              <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">undo --session SESSION_ID</code>{' '}
               can reverse completely.
             </p>
             <p className="mt-4 text-[16.5px] leading-relaxed text-text-2">
@@ -220,7 +220,7 @@ export default function VsMarta() {
 
   Apply? [y/N] y
 
-  ✓ 5,440 operations journaled. Run \`filemayor undo --all\` to reverse.`}</code>
+  Example · 5,440 operations journaled. Run \`filemayor undo --session SESSION_ID\` to reverse.`}</code>
             </pre>
           </div>
         </section>

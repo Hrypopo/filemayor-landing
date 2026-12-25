@@ -12,7 +12,7 @@ export function Hero() {
               <span className="relative inline-block size-1.5 rounded-full bg-accent">
                 <span className="absolute inset-0 animate-ping rounded-full bg-accent/60" />
               </span>
-              AI file organizer · Mac · Windows · Linux
+              Public beta · Mac · Windows · Linux
             </span>
 
             <h1 className="h-display text-[clamp(52px,7.5vw,104px)]">
@@ -21,8 +21,7 @@ export function Hero() {
             </h1>
 
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-text-2 md:text-xl">
-              The AI file organiser that shows you the plan before it moves a
-              thing — then undoes the whole session with one command.
+              Scan folders, spot duplicates and preview a new layout. We’re testing move approvals and recovery before reopening downloads.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -30,6 +29,7 @@ export function Hero() {
                 Join the beta
                 <span aria-hidden>→</span>
               </Link>
+              <Link href="/known-issues" className="btn btn-secondary">Known issues</Link>
             </div>
 
             <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.14em] text-text-3">

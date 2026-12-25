@@ -1,26 +1,10 @@
 import { Reveal } from './Reveal';
 
 export const faqItems = [
-  {
-    q: 'Is it really free?',
-    a: 'Yes — every feature, on every platform. Watch mode, the AI assistant, SOP automation, unlimited bulk organize, CSV export: all included, no trial, no account, no card. For unlimited AI planning you can plug in your own model key (Gemini, OpenAI, Claude, or local Ollama), but the built-in free tier works out of the box.',
-  },
-  {
-    q: 'Does FileMayor send my files anywhere?',
-    a: 'Your files stay on your machine. The optional AI features (the Curative Triad) send file metadata — names, sizes, paths, extensions — plus any SOP text you provide to an AI service. File contents are sent only if you turn on “Read inside documents”. The CLI also sends an anonymous version ping (disable with FILEMAYOR_NO_TELEMETRY=1).',
-  },
-  {
-    q: 'How does Undo work?',
-    a: 'Moves are recorded in a journal kept inside the workspace. `filemayor undo` reverses the most recent operation; `undo --all` is designed to reverse the entire session. In the current beta undo is not guaranteed — if a journal write fails, those moves may not be undoable — so keep backups of anything important.',
-  },
-  {
-    q: 'Can I script it?',
-    a: 'Yes. The CLI is the canonical surface. Many commands accept `--json`, so you can pipe to jq, integrate with shell scripts, or wire it into CI. The Desktop app is a visual layer over the same engine; the browser version is a limited preview and is not equivalent.',
-  },
-  {
-    q: 'What if the AI proposes a bad plan?',
-    a: 'The Curative Triad separates planning from execution by design. `cure` outputs a plan; nothing is touched until you run `apply`. The Guardrail layer additionally refuses destructive batches even when planned. And if a plan slips through that you regret, `undo --all` can usually roll it back.',
-  },
+  { q: 'What can I use without an AI account?', a: 'Scan, analyze, check duplicates or generate a PARA plan locally. The free tier includes watch mode, SOP filing and bulk organization. Hosted AI has usage limits. Your own provider may charge for requests.' },
+  { q: 'What leaves my computer?', a: 'Optional cloud planning sends your prompt and sampled folder metadata. SOP filing sends the instructions and file metadata, plus excerpts if enabled. A connected AI client can receive tool results. The CLI also sends a usage ping unless disabled with FILEMAYOR_NO_TELEMETRY=1.' },
+  { q: 'How do I undo one session?', a: 'The 4.3.3 candidate uses filemayor undo --list, then filemayor undo --session ID. Recovery in 4.3.2 can fail. The journal is under your home directory and can include other folders. Missing or changed files may prevent a full restore. Keep a separate backup.' },
+  { q: 'Can I download FileMayor now?', a: 'Downloads are paused. Join the beta list for the reopening notice. If you already have 4.3.2, back up your files and avoid write commands, including dry runs. The published MCP server has a startup issue.' },
 ];
 
 export function FAQ() {

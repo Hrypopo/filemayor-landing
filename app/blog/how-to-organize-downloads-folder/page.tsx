@@ -169,7 +169,7 @@ export default function Post() {
 
   Apply? [y/N] y
 
-  ✓ 3,847 operations journaled. Run \`filemayor undo --all\` to reverse.`}</Pre>
+  Example · 3,847 operations journaled. Run \`filemayor undo --session SESSION_ID\` to reverse.`}</Pre>
       <P>
         The duplicate detection here is content-based, not name-based — it hashes file contents,
         so it catches exact copies even when the filenames are completely different. That alone
@@ -201,7 +201,7 @@ export default function Post() {
       <P>
         Any tool that moves files in bulk is a tool that can ruin your day if it gets it wrong.
         That is why the model here is propose-then-apply, never act-immediately, and why
-        operations are recorded in a journal so <Code>undo --all</Code> can usually reverse them.
+        operations are recorded in a journal so <Code>undo --session SESSION_ID</Code> can usually reverse them.
         FileMayor also refuses to touch protected system locations entirely. You can read more
         about that design in the <Code>Chevza Doctrine</Code>.
       </P>

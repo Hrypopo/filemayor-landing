@@ -22,17 +22,17 @@ const sections = [
   {
     href: '/docs/cli',
     label: 'CLI reference',
-    desc: 'All 15 commands. Flags, examples, exit codes.',
+    desc: 'Commands, examples and exit codes.',
   },
   {
     href: '/docs/sop',
     label: 'SOP format',
-    desc: 'Write filing rules in plain English. Parser turns them into deterministic actions.',
+    desc: 'Write filing rules in plain English. Review AI-assisted suggestions.',
   },
   {
     href: '/docs/security',
     label: 'Security architecture',
-    desc: 'The Chevza Doctrine in long form. Six layers, named, audited.',
+    desc: 'Preview scope, AI data flows and session recovery.',
   },
 ];
 
@@ -43,10 +43,9 @@ export default function DocsIndex() {
       <Nav />
       <main id="main" className="container-prose py-24 md:py-32">
         <div className="section-label">Documentation</div>
-        <h1 className="h-display text-[clamp(40px,6vw,72px)]">Read it like a book.</h1>
+        <h1 className="h-display text-[clamp(40px,6vw,72px)]">FileMayor guides.</h1>
         <p className="mt-6 max-w-prose text-lg leading-relaxed text-text-2">
-          Documentation rendered with editorial weight. Stub pages today; MDX content lands in
-          Phase 2.
+          Check your version before following a guide. Start with a small test folder.
         </p>
 
         <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">

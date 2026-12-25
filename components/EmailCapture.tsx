@@ -29,7 +29,7 @@ export function EmailCapture() {
   if (state === 'done') {
     return (
       <p className="font-mono text-[13px] text-accent">
-        ✓ You&apos;re in. We&apos;ll email you when a new release ships.
+        ✓ You&apos;re in. We&apos;ll email you once when downloads reopen.
       </p>
     );
   }
@@ -39,6 +39,7 @@ export function EmailCapture() {
       <form onSubmit={submit} className="flex max-w-md flex-wrap gap-2">
         <input
           type="email"
+          aria-label="Email for the beta reopening notice"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}

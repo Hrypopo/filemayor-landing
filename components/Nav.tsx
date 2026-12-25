@@ -45,7 +45,7 @@ export function Nav() {
         </nav>
         <div className="flex items-center gap-2">
           <a
-            href={site.github.app}
+            href={site.github.landing}
             className="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-text-2 transition-colors hover:text-accent sm:inline"
           >
             GitHub

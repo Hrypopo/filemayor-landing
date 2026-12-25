@@ -78,7 +78,7 @@ export function HeroDemo({ className }: HeroDemoProps) {
         transition={reduce ? undefined : { duration: 7, repeat: Infinity, ease: 'easeInOut' }}
         className="term-block overflow-hidden rounded-2xl border border-border-strong shadow-[0_40px_120px_-40px_rgb(212_175_55_/_0.35)]"
         role="img"
-        aria-label="FileMayor sorting a Downloads folder into PARA buckets: Projects, Areas, Resources, and Archives, then applying the plan with a journal for undo."
+        aria-label="FileMayor sorting a Downloads folder into PARA buckets: Projects, Areas, Resources, and Archives, showing a sample preview."
       >
         {/* top sheen */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
@@ -88,7 +88,7 @@ export function HeroDemo({ className }: HeroDemoProps) {
           <span className="size-3 rounded-full bg-white/15" />
           <span className="size-3 rounded-full bg-white/15" />
           <span className="size-3 rounded-full bg-white/15" />
-          <span className="ml-2 font-mono text-[11px] text-text-3">~/Downloads — filemayor</span>
+          <span className="ml-2 font-mono text-[11px] text-text-3">~/Downloads — example</span>
         </div>
 
         <div className="space-y-3 p-5 font-mono text-[13px] leading-relaxed md:p-6">
@@ -156,9 +156,9 @@ export function HeroDemo({ className }: HeroDemoProps) {
             transition={{ duration: 0.4 }}
             className="flex items-center gap-2 pt-1 text-ok"
           >
-            <span>✓ 84 moves applied</span>
-            <span className="text-text-3">· journaled · undo with</span>
-            <span className="text-text-2">filemayor undo</span>
+            <span>84 moves proposed</span>
+            <span className="text-text-3">· preview only ·</span>
+            <span className="text-text-2">no files moved</span>
           </motion.div>
         </div>
       </motion.div>

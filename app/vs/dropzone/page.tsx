@@ -63,7 +63,7 @@ const matrix = [
   { row: 'Interaction model', fm: 'Describe intent → AI plans → approve → apply → undo', dz: 'Drag files to destination droplets' },
   { row: 'Bulk operations', fm: '✓ Thousands of files, AI-curated', dz: '✗ One file / group at a time via drag' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', dz: '✗' },
-  { row: 'Rollback', fm: '✓ Session journal · undo --all', dz: '✗' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --session SESSION_ID', dz: '✗' },
   { row: 'CLI access', fm: '✓ 15 commands, --json on many', dz: '✗' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', dz: '✗' },
   { row: 'Custom automation', fm: 'Watch mode, scheduled scans, SOP scripts, cron', dz: 'Custom actions (Python / JS) per droplet' },
@@ -243,7 +243,7 @@ export default function VsDropzone() {
 
   Apply? [y/N] y
 
-  ✓ 1,204 operations journaled. Run \`filemayor undo --all\` to reverse.`}</code>
+  Example · 1,204 operations journaled. Run \`filemayor undo --session SESSION_ID\` to reverse.`}</code>
             </pre>
           </div>
         </section>

@@ -6,7 +6,7 @@ import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy',
-  description: `${site.name}'s privacy policy. What stays on your machine, and what AI features send.`,
+  description: `${site.name}'s privacy policy. How FileMayor handles your data.`,
   alternates: { canonical: '/privacy' },
 };
 
@@ -19,48 +19,20 @@ export default function PrivacyPage() {
           <div className="container-prose max-w-prose">
             <div className="section-label">Privacy</div>
             <h1 className="h-display text-[clamp(40px,6vw,72px)]">
-              Your files stay on your machine.
+              How FileMayor handles your data.
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-text-2">
-              {site.name} is a local-first application. The core engine runs entirely on
-              your computer. The optional AI features in the Curative Triad call out to a
-              configured AI provider with file names, sizes, paths and any SOP text you provide.
-              File contents are sent only if you turn on &ldquo;Read inside documents&rdquo;.
-              The CLI also sends an anonymous usage ping (details below).
+              Local inventory and rule-based planning run on your computer. Cloud AI, connected clients, licensing and website analytics have separate data flows.
             </p>
 
             <p className="mt-6 font-mono text-[12px] uppercase tracking-[0.14em] text-text-3">
-              Effective: 2026.04.26 · Last updated: 2026.04.26
+              Effective 26 April 2026 · Product disclosures revised for the 4.3.3 candidate
             </p>
           </div>
         </section>
 
         <section className="section-divider section-pad-sm">
           <div className="container-prose max-w-prose space-y-12 text-text-2">
-            <div>
-              <h2 className="font-display text-[28px] font-normal leading-tight tracking-tight text-text">
-                What we never collect
-              </h2>
-              <ul className="mt-5 space-y-2.5 text-[15.5px] leading-relaxed">
-                <li className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>File contents, unless you turn on &ldquo;Read inside documents&rdquo; for AI features.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>Detailed usage tracking. The CLI sends only the anonymous version ping described below.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>Cookies on the marketing site beyond what is required for the theme toggle. No cross-site tracking.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>Personal data beyond what you explicitly provide for licensing.</span>
-                </li>
-              </ul>
-            </div>
-
             <div>
               <h2 className="font-display text-[28px] font-normal leading-tight tracking-tight text-text">
                 What we do collect (and why)
@@ -78,10 +50,7 @@ export default function PrivacyPage() {
                 <div>
                   <dt className="font-display text-[19px] font-normal text-text">License activation events</dt>
                   <dd className="mt-1.5">
-                    When you activate a license, a one-line record is stored containing the
-                    license key, activation timestamp, and an opaque machine identifier
-                    (hashed). This enables the offline grace period and lets us recover
-                    your license if you reinstall.
+                    The client saves license information locally, including the key. Protect that file and its backups. Hosted AI requests can use the key for authentication.
                   </dd>
                 </div>
                 <div>
@@ -125,49 +94,13 @@ export default function PrivacyPage() {
                 AI feature data flow
               </h2>
               <p className="mt-5 text-[15.5px] leading-relaxed">
-                When you run{' '}
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor explain</code>,{' '}
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor cure</code>, or
-                use the SOP parser, file metadata is sent to the configured AI provider
-                (Claude, Gemini, or OpenAI — whichever key you set; when Claude is your MCP
-                client, no third-party provider is involved). What this includes:
+                Scan, explain and deterministic PARA planning run locally. Cloud planning sends your prompt, sampled paths and folder metadata to the hosted service or a configured provider. Hosted requests can include a device identifier or license token for quota and access checks.
               </p>
-              <ul className="mt-4 space-y-2 text-[15.5px] leading-relaxed">
-                <li className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>File names, paths, extensions, sizes, and modification timestamps.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>Your prompt text and SOP text, when you provide them.</span>
-                </li>
-              </ul>
-              <p className="mt-4 text-[15.5px] leading-relaxed">
-                What this does not include by default:
+              <p className="mt-4 leading-relaxed">
+                SOP filing sends extracted instructions and file metadata to the classifier. The read-contents option can include excerpts from documents. Your provider’s privacy terms apply. An MCP or skill client may also share tool output with its own model provider.
               </p>
-              <ul className="mt-4 space-y-2 text-[15.5px] leading-relaxed">
-                <li className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>The contents of any file — unless you turn on &ldquo;Read inside documents&rdquo;, in which case excerpts of document text may be sent.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span aria-hidden className="mt-2.5 inline-block size-1 shrink-0 rounded-full bg-accent" />
-                  <span>Any data from outside the directory you point it at.</span>
-                </li>
-              </ul>
-              <p className="mt-4 text-[15.5px] leading-relaxed">
-                The AI provider's own privacy policy applies to the data they receive.
-                You can disable AI features entirely in settings or by setting{' '}
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">FILEMAYOR_AI=off</code> in
-                your environment (in the current beta this switch may not block every AI request — see known issues). The non-AI commands (
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">scan</code>,{' '}
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">organize</code>,{' '}
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">clean</code>,{' '}
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">analyze</code>,{' '}
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">duplicates</code>,{' '}
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">dedupe</code>,{' '}
-                <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13px]">undo</code>) operate entirely
-                on your machine.
+              <p className="mt-4 leading-relaxed">
+                In the 4.3.3 candidate, set FILEMAYOR_AI=off before launching FileMayor to block its AI tools. This setting does not control an external assistant. Keep private paths out of shared logs, local plans and backups.
               </p>
             </div>
 

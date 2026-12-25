@@ -27,9 +27,9 @@ const features = [
     cmd: 'filemayor cure ~/Téléchargements',
   },
   {
-    title: 'Annulation journalisée',
-    body: 'Les opérations sont journalisées. Une seule commande est conçue pour annuler toute une session. En bêta, l’annulation n’est pas garantie.',
-    cmd: 'filemayor undo --all',
+    title: "Annuler une session",
+    body: "Vérifiez la session avant de restaurer des fichiers. Gardez une sauvegarde.",
+    cmd: 'filemayor undo --session SESSION_ID',
   },
   {
     title: 'Serveur MCP intégré',
@@ -41,15 +41,15 @@ const features = [
 const faqs = [
   {
     q: 'FileMayor envoie-t-il mes fichiers dans le cloud ?',
-    a: "Non. Le moteur tourne entièrement sur votre machine. Seules les métadonnées (noms, tailles, chemins) sont envoyées à votre fournisseur IA si vous utilisez les commandes IA. Le contenu de vos fichiers n’est envoyé que si vous activez « Lire le contenu des documents ». La CLI envoie aussi un ping anonyme de version (désactivable).",
+    a: "L’analyse locale fonctionne sans IA. Les services d’IA peuvent recevoir des instructions, des métadonnées et, pour le classement par procédure, des extraits de documents.",
   },
   {
     q: "Que se passe-t-il si je change d'avis après une organisation ?",
-    a: "Tapez `filemayor undo --all`. Les déplacements sont enregistrés dans un journal write-ahead, ce qui permet généralement de les annuler. En bêta, l’annulation n’est pas garantie.",
+    a: "Utilisez filemayor undo --list puis filemayor undo --session ID. Les fichiers absents ou modifiés peuvent empêcher la restauration.",
   },
   {
     q: 'Est-ce vraiment gratuit ?',
-    a: 'Oui, entièrement. Toutes les fonctionnalités sont incluses sans abonnement ni compte requis. FileMayor est gratuit sur Mac, Windows et Linux.',
+    a: "La version gratuite comprend le classement local. L’IA hébergée est soumise à des limites.",
   },
   {
     q: 'Fonctionne-t-il avec Claude en français ?',

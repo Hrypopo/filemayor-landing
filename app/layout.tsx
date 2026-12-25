@@ -29,7 +29,7 @@ const organizationSchema = {
     email: site.author.email,
   },
   sameAs: [
-    site.github.app,
+    site.github.landing,
     site.npm,
     'https://instagram.com/filemayor',
     'https://smithery.ai/server/filemayor-mcp',
@@ -132,7 +132,7 @@ export const metadata: Metadata = {
       { url: '/favicon.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: dark)' },
       { url: '/favicon-light.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: light)' },
     ],
-    apple: '/icon',
+    apple: '/apple-icon',
   },
 };
 

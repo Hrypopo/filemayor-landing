@@ -20,7 +20,7 @@ const cols = [
   {
     title: 'Product',
     items: [
-      { label: 'Download', href: '/download' },
+      { label: 'Join the beta', href: '/download' },
       { label: 'Why FileMayor', href: '/why' },
       { label: 'For Teams', href: '/teams' },
       { label: 'MCP server', href: '/mcp' },
@@ -37,8 +37,8 @@ const cols = [
       { label: 'CLI reference', href: '/docs/cli' },
       { label: 'Security', href: '/docs/security' },
       { label: 'Use via LLM', href: '/skill' },
-      { label: 'GitHub (app)', href: site.github.app },
-      { label: 'npm', href: site.npm },
+      { label: 'Known issues', href: '/known-issues' },
+
     ],
   },
   {

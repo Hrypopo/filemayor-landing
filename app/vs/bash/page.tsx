@@ -22,7 +22,7 @@ const schema = {
 
 const rows = [
   { label: 'Learning curve', fm: 'None — plain English', bash: 'High — requires scripting knowledge' },
-  { label: 'Undo a session', fm: 'filemayor undo --all', bash: 'Not built in — manual or impossible' },
+  { label: 'Undo a session', fm: 'filemayor undo --session SESSION_ID', bash: 'Not built in — manual or impossible' },
   { label: 'Works on existing mess', fm: 'Yes — AI reads what\'s there', bash: 'You must describe the structure first' },
   { label: 'Cross-platform', fm: 'Mac · Windows · Linux', bash: 'Linux/Mac; Windows requires WSL or PowerShell rewrite' },
   { label: 'Safe for bulk operations', fm: 'Guardrail layer blocks destructive batches', bash: 'rm -rf is one typo away' },

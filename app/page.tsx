@@ -2,18 +2,15 @@ import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { Hero } from '@/components/Hero';
 import { HeroProof } from '@/components/HeroProof';
-import { WhatsNew } from '@/components/WhatsNew';
-import { MissionControl } from '@/components/MissionControl';
 import { RealOutput } from '@/components/RealOutput';
-import { ProofStrip } from '@/components/ProofStrip';
 import { FAQ, faqItems } from '@/components/FAQ';
 import { Footer } from '@/components/Footer';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'FileMayor — Free AI File Organizer for Mac, Windows & Linux',
+  title: 'FileMayor — File Organizer Public Beta',
   description:
-    'FileMayor is a free AI file organizer for Mac, Windows, and Linux. Scan any folder, get an AI-generated plan, apply with one command, undo instantly. Install free via npm.',
+    'Downloads are paused while we test previews, move approval and recovery. See known issues and join the notification list.',
   alternates: { canonical: '/' },
 };
 
@@ -24,10 +21,7 @@ export default function HomePage() {
       <main id="main">
         <Hero />
         <HeroProof />
-        <WhatsNew />
-        <MissionControl />
         <RealOutput />
-        <ProofStrip />
         <FAQ />
       </main>
       <Footer />
@@ -45,26 +39,7 @@ export default function HomePage() {
             softwareVersion: site.version,
             applicationSubCategory: 'File Management',
             releaseNotes: `${site.url}/changelog`,
-            downloadUrl: site.github.releases,
-            installUrl: 'https://www.npmjs.com/package/filemayor',
-            featureList: [
-              'AI-powered folder diagnosis',
-              'File moves journaled for undo',
-              'Duplicate file detection and removal',
-              'MCP server for Claude Desktop and Cursor',
-              'CLI interface for scripting and automation',
-              'Local execution — AI planning sends file names and paths, not contents (unless you opt in)',
-              'Cross-platform: Mac, Windows, Linux',
-            ].join(', '),
-            offers: [
-              {
-                '@type': 'Offer',
-                name: 'Free',
-                price: 0,
-                priceCurrency: 'USD',
-                availability: 'https://schema.org/InStock',
-              },
-            ],
+            featureList: ['Local inventory', 'Folder diagnosis', 'Duplicate detection', 'PARA planning'],
             author: {
               '@type': 'Person',
               name: site.author.name,

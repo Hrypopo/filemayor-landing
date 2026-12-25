@@ -132,7 +132,7 @@ export default function Post() {
           diagnosis, planning, and execution into three distinct steps. The AI produces a
           plan. You review it. You apply it. Nothing moves during the planning phase.
           Everything that moves during the apply phase is recorded in a journal so that
-          <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --all</code> can usually reverse it (not guaranteed in the current beta).
+          <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --session SESSION_ID</code> can usually reverse it (not guaranteed in the current beta).
         </P>
         <P>
           File contents are sent only if you turn on &ldquo;Read inside documents&rdquo;. File metadata — names, sizes, paths,

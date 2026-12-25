@@ -17,8 +17,8 @@ filemayor init --para
 # sort this folder by actionability (preview, with reasons)
 filemayor para .
 
-# execute — moves journaled for undo
-filemayor apply`;
+# 4.3.3 candidate only. Replace PLAN_ID with the reviewed ID.
+filemayor apply --plan PLAN_ID`;
 
 const buckets = [
   ['Projects', 'Active efforts with a goal and an end. One folder per project. When it ships, it leaves.', 'Recently modified work, and folders named like client-*, *-launch, project/. Code & media projects move intact.'],
@@ -31,7 +31,7 @@ const steps = [
   { n: '01', t: 'Scaffold', d: 'filemayor init --para creates the four folders, each with a plain-English README that teaches the method, plus a tuned config.' },
   { n: '02', t: 'Sort by actionability', d: 'filemayor para . classifies every file from recency, type, folder names, and project markers — and shows the reason for each move.' },
   { n: '03', t: 'Review the plan', d: 'Nothing moves until you say so. Active projects move intact; ambiguous files are set aside for review, not guessed.' },
-  { n: '04', t: 'Apply with an undo', d: 'filemayor apply executes and journals its moves. Changed your mind? filemayor undo is designed to reverse the session.' },
+  { n: '04', t: 'Apply with an undo', d: 'The 4.3.3 candidate uses filemayor apply --plan PLAN_ID. Save the session ID to review the result.' },
 ];
 
 const faqSchema = {

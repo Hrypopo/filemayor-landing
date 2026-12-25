@@ -6,12 +6,11 @@ export const site = {
   version: '4.3.2',
   tagline: 'Your folders, on command.',
   description:
-    'FileMayor v4 — a command bar for your filesystem. Diagnose folders, plan moves, apply with rollback. Local-only, on Mac, Windows, and Linux.',
+    'FileMayor v4 — a command bar for your filesystem. Diagnose folders, plan moves, apply with rollback. Optional AI planning on Mac, Windows, and Linux.',
   npm: 'https://www.npmjs.com/package/filemayor',
   github: {
     org: 'Hrypopo',
     landing: 'https://github.com/Hrypopo/filemayor-landing',
-    app: 'https://github.com/Hrypopo/FileMayor',
     releases: 'https://github.com/Hrypopo/filemayor-landing/releases/latest',
   },
   author: {
@@ -30,11 +29,7 @@ export const site = {
     discord: '',
     producthunt: '',
   },
-  hook: 'Your AI can suggest. FileMayor can act — with one undo to roll it back.',
-  metrics: {
-    locales: 10,
-    securityLayers: 6,
-  },
+  hook: 'Review proposed moves and use the local journal to undo a session.',
 } as const;
 
 export type Site = typeof site;
