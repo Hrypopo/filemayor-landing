@@ -5,7 +5,7 @@ import { track } from '@vercel/analytics';
 
 const SHARE_URL = 'https://filemayor.com';
 const SHARE_TEXT =
-  'FileMayor organises your folders with an AI plan you approve first — and can undo entirely. Free, local-only, works on Mac/Windows/Linux.';
+  'FileMayor helps you scan a folder, review proposed moves and undo a session on Mac, Windows or Linux.';
 
 const channels = [
   {
@@ -16,12 +16,12 @@ const channels = [
   {
     key: 'hn',
     label: 'Hacker News',
-    href: `https://news.ycombinator.com/submitlink?u=${encodeURIComponent(SHARE_URL)}&t=${encodeURIComponent('FileMayor – AI file organiser with plan-first + undo journal')}`,
+    href: `https://news.ycombinator.com/submitlink?u=${encodeURIComponent(SHARE_URL)}&t=${encodeURIComponent('FileMayor – AI file organiser with plan previews and session undo')}`,
   },
   {
     key: 'reddit',
     label: 'Reddit',
-    href: `https://www.reddit.com/submit?url=${encodeURIComponent(SHARE_URL)}&title=${encodeURIComponent('FileMayor – AI file organiser with plan-first + undo journal (free, local-first)')}`,
+    href: `https://www.reddit.com/submit?url=${encodeURIComponent(SHARE_URL)}&title=${encodeURIComponent('FileMayor – AI file organiser with plan previews and session undo (free, local-first)')}`,
   },
 ];
 
@@ -48,7 +48,7 @@ export function ShareStrip() {
         Share FileMayor.
       </h2>
       <p className="mt-2 text-[14px] leading-relaxed text-text-2">
-        It&apos;s free and always will be. Word of mouth from a real user is worth more than any ad.
+        Try a local folder preview. Word of mouth from a real user is worth more than any ad.
       </p>
       <div className="mt-5 flex flex-wrap gap-2">
         <button

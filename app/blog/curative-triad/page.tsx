@@ -82,7 +82,7 @@ export default function Post() {
       </P>
 
       <H3>Step 3 — apply</H3>
-      <Pre>$ filemayor apply</Pre>
+      <Pre>$ filemayor apply --plan PLAN_ID</Pre>
       <P>
         Only now does FileMayor act. And when it does, changes are tracked, operations
         are journaled for undo, and the system remains observable.

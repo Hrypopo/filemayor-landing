@@ -1,167 +1,129 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { cn } from '@/lib/utils';
+import { useState } from 'react';
 
-/**
- * Self-playing hero demo: types a PARA command, then "sorts" a messy folder
- * into the four buckets with growing bars, then confirms — and loops.
- * Pure motion, no external images. Honors prefers-reduced-motion.
- */
-
-const CMD = 'filemayor para ~/Downloads';
-
-const BUCKETS = [
-  { name: 'Projects', count: 14, color: '#38bdf8', pct: 34, reason: 'active work' },
-  { name: 'Areas', count: 6, color: '#f59e0b', pct: 16, reason: 'finances · health' },
-  { name: 'Resources', count: 23, color: '#34d399', pct: 52, reason: 'reference · books' },
-  { name: 'Archives', count: 41, color: '#a78bfa', pct: 88, reason: 'untouched 12+ mo' },
+const files = [
+  { name: 'Boarding pass.pdf', folder: 'Documents', icon: 'M8 9h8M8 12h8M8 15h5', color: '#d5674b' },
+  { name: 'Cape Town.jpg', folder: 'Images', icon: 'M5 16l5-5 4 4 2-2 3 3M15 8h.01', color: '#549b86' },
+  { name: 'Voice note.mp3', folder: 'Audio', icon: 'M7 11v2m3-5v8m4-10v12m3-8v4', color: '#8c81ce' },
+  { name: 'Trip clips.zip', folder: 'Archives', icon: 'M10 7h2m0 3h2m-4 3h2m0 3h2', color: '#568dce' },
 ];
 
-interface HeroDemoProps {
-  className?: string;
+function FolderIcon() {
+  return (
+    <svg
+      aria-hidden
+      width="20"
+      height="18"
+      viewBox="0 0 22 18"
+      fill="currentColor"
+      className="shrink-0 text-accent"
+    >
+      <path d="M1 3a2 2 0 012-2h5l2.5 2.5H19a2 2 0 012 2V15a2 2 0 01-2 2H3a2 2 0 01-2-2z" opacity=".55" />
+      <rect x="1" y="6" width="20" height="11" rx="2" />
+    </svg>
+  );
 }
 
-export function HeroDemo({ className }: HeroDemoProps) {
-  const reduce = useReducedMotion();
-  const [loop, setLoop] = useState(0);
-  const [typed, setTyped] = useState(reduce ? CMD : '');
-  const [phase, setPhase] = useState<'typing' | 'sorting' | 'done'>(reduce ? 'done' : 'typing');
-
-  useEffect(() => {
-    if (reduce) return; // static, fully-revealed state
-    let cancelled = false;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-    const at = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
-
-    setTyped('');
-    setPhase('typing');
-
-    // 1. type the command
-    let i = 0;
-    const typeTick = () => {
-      if (cancelled) return;
-      i += 1;
-      setTyped(CMD.slice(0, i));
-      if (i < CMD.length) at(45, typeTick);
-      else at(450, () => setPhase('sorting')); // 2. sort into buckets
-    };
-    at(500, typeTick);
-
-    // 3. confirm, then 4. restart the loop
-    at(500 + CMD.length * 45 + 450 + 1900, () => !cancelled && setPhase('done'));
-    at(500 + CMD.length * 45 + 450 + 1900 + 2600, () => !cancelled && setLoop((n) => n + 1));
-
-    return () => {
-      cancelled = true;
-      timers.forEach(clearTimeout);
-    };
-  }, [loop, reduce]);
-
-  const sorting = phase === 'sorting' || phase === 'done';
+export function HeroDemo() {
+  const [preview, setPreview] = useState(true);
 
   return (
-    <div className={cn('relative', className)}>
-      {/* Gold glow behind the window — depth */}
-      <div
+    <div className="relative isolate min-w-0">
+      <svg
         aria-hidden
-        className="pointer-events-none absolute -inset-x-6 -inset-y-8 -z-10 rounded-[2rem] opacity-70 blur-2xl"
-        style={{
-          background:
-            'radial-gradient(60% 55% at 60% 30%, rgb(212 175 55 / 0.22), transparent 70%)',
-        }}
-      />
-
-      <motion.div
-        animate={reduce ? undefined : { y: [0, -8, 0] }}
-        transition={reduce ? undefined : { duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-        className="term-block overflow-hidden rounded-2xl border border-border-strong shadow-[0_40px_120px_-40px_rgb(212_175_55_/_0.35)]"
-        role="img"
-        aria-label="FileMayor sorting a Downloads folder into PARA buckets: Projects, Areas, Resources, and Archives, then applying the plan with a journal for undo."
+        viewBox="0 0 690 530"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute -inset-[16%] -z-10 h-[132%] w-[132%] text-accent"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.9"
       >
-        {/* top sheen */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
-
-        {/* window chrome */}
-        <div className="flex items-center gap-2 border-b border-white/[0.06] bg-black/40 px-4 py-3">
-          <span className="size-3 rounded-full bg-white/15" />
-          <span className="size-3 rounded-full bg-white/15" />
-          <span className="size-3 rounded-full bg-white/15" />
-          <span className="ml-2 font-mono text-[11px] text-text-3">~/Downloads — filemayor</span>
-        </div>
-
-        <div className="space-y-3 p-5 font-mono text-[13px] leading-relaxed md:p-6">
-          {/* command line */}
-          <div className="flex items-center gap-2 text-text">
-            <span className="text-ok">$</span>
-            <span>
-              {typed}
-              {phase === 'typing' && (
-                <span className="ml-0.5 inline-block h-4 w-[7px] translate-y-[2px] animate-pulse bg-accent" />
-              )}
-            </span>
-          </div>
-
-          {/* diagnosis line */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: sorting ? 1 : 0 }}
-            transition={{ duration: 0.3 }}
-            className="text-text-3"
+        {Array.from({ length: 15 }, (_, i) => (
+          <path
+            key={i}
+            opacity={0.05 + i * 0.012}
+            d={
+              'M0 ' +
+              (230 + i * 10) +
+              ' C190 ' +
+              (230 + i * 10) +
+              ' 40 ' +
+              (8 + i * 5) +
+              ' 295 ' +
+              (8 + i * 5) +
+              ' S495 ' +
+              (445 + i * 5) +
+              ' 690 ' +
+              (445 + i * 5)
+            }
+          />
+        ))}
+      </svg>
+      <figure
+        id="example"
+        className="min-w-0 rounded-2xl border border-border-strong bg-surface shadow-[0_28px_80px_-30px_rgb(var(--accent)_/_0.18),0_14px_40px_-25px_rgb(0_0_0_/_0.32)]"
+      >
+        <figcaption className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4 sm:p-6">
+          <span className="flex items-center gap-2.5 font-medium">
+            <FolderIcon />
+            Downloads
+          </span>
+          <div
+            role="group"
+            aria-label="Example folder view"
+            className="flex rounded-lg border border-border bg-surface-2 p-1 text-[13px]"
           >
-            Scanned 84 files · sorting by actionability…
-          </motion.div>
-
-          {/* buckets */}
-          <div className="space-y-2.5 pt-1">
-            {BUCKETS.map((b, idx) => (
-              <div key={b.name} className="space-y-1">
-                <motion.div
-                  className="flex items-center justify-between"
-                  initial={reduce ? false : { opacity: 0, x: -8 }}
-                  animate={{ opacity: sorting ? 1 : 0, x: sorting ? 0 : -8 }}
-                  transition={{ duration: 0.35, delay: sorting && !reduce ? idx * 0.28 : 0 }}
-                >
-                  <span className="flex items-center gap-2" style={{ color: b.color }}>
-                    <span className="size-2 rounded-[3px]" style={{ background: b.color }} />
-                    {b.name}
-                  </span>
-                  <span className="text-text-3">
-                    <span className="text-text-2">{b.count}</span> · {b.reason}
-                  </span>
-                </motion.div>
-                {/* growing bar */}
-                <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
-                  <motion.div
-                    className="h-full rounded-full"
-                    style={{ background: b.color }}
-                    initial={reduce ? false : { width: 0 }}
-                    animate={{ width: sorting ? `${b.pct}%` : 0 }}
-                    transition={{
-                      duration: reduce ? 0 : 0.7,
-                      delay: sorting && !reduce ? 0.15 + idx * 0.28 : 0,
-                      ease: 'easeOut',
-                    }}
-                  />
-                </div>
-              </div>
+            {['Before', 'Preview'].map((label, index) => (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={preview === (index === 1)}
+                onClick={() => setPreview(index === 1)}
+                className="rounded-md px-3 py-1.5 text-text-2 aria-pressed:bg-surface aria-pressed:font-medium aria-pressed:text-text aria-pressed:shadow-sm"
+              >
+                {label}
+              </button>
             ))}
           </div>
-
-          {/* confirm chip */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: phase === 'done' ? 1 : 0, y: phase === 'done' ? 0 : 6 }}
-            transition={{ duration: 0.4 }}
-            className="flex items-center gap-2 pt-1 text-ok"
-          >
-            <span>✓ 84 moves applied</span>
-            <span className="text-text-3">· journaled · undo with</span>
-            <span className="text-text-2">filemayor undo</span>
-          </motion.div>
-        </div>
-      </motion.div>
+        </figcaption>
+        <ul className="divide-y divide-border px-4 sm:px-6" aria-live="polite">
+          {files.map((file) => (
+            <li
+              key={file.name}
+              className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-4 text-[13px] sm:py-5 sm:text-[15px]"
+            >
+              <span className="flex items-center gap-2 sm:gap-3">
+                <svg aria-hidden width="26" height="26" viewBox="0 0 24 24" style={{ color: file.color }}>
+                  <rect x="1" y="1" width="22" height="22" rx="5" fill="currentColor" opacity=".14" />
+                  <path
+                    d={file.icon}
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    fill="none"
+                  />
+                </svg>
+                {file.name}
+              </span>
+              <span
+                key={String(preview)}
+                className="workflow-result flex w-[104px] items-center gap-1.5 text-text-2 sm:w-[138px] sm:gap-3"
+              >
+                <span aria-hidden className="hidden text-text-3 sm:inline">
+                  {preview ? '→' : '·'}
+                </span>
+                <FolderIcon />
+                {preview ? file.folder : 'Downloads'}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="rounded-b-2xl border-t border-border bg-surface-2/60 px-4 py-3.5 text-[13px] text-text-2 sm:px-6">
+          Interactive example · 4 sample files
+        </p>
+      </figure>
     </div>
   );
 }

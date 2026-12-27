@@ -55,7 +55,7 @@ const matrix = [
   { row: 'Primary function', fm: 'AI-planned bulk organisation + rollback', fl: 'Dual-pane file manager + remote client' },
   { row: 'Bulk organisation', fm: '✓ Thousands of files, AI-curated', fl: '△ Manual — you drive every move' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', fl: '✗' },
-  { row: 'Rollback', fm: '✓ Session journal · undo --all', fl: '✗' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --session SESSION_ID', fl: '✗' },
   { row: 'Remote connections', fm: '✗ Local / mounted only', fl: '✓ SFTP, WebDAV, S3, cloud mounts' },
   { row: 'Duplicate detection', fm: '✓ Content-hash deduplication', fl: '△ Has a dedicated dupe finder' },
   { row: 'CLI access', fm: '✓ 15 commands, --json on many', fl: '✗' },
@@ -220,7 +220,7 @@ export default function VsForkLift() {
 
   Apply? [y/N] y
 
-  ✓ 4,330 operations journaled. Run \`filemayor undo --all\` to reverse.`}</code>
+  Example · 4,330 operations journaled. Run \`filemayor undo --session SESSION_ID\` to reverse.`}</code>
             </pre>
           </div>
         </section>

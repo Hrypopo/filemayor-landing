@@ -1,3 +1,4 @@
+import { PausedNotice } from '@/components/PausedNotice';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Nav } from '@/components/Nav';
@@ -42,14 +43,14 @@ const steps = [
   {
     n: '04',
     label: 'apply',
-    cmd: 'filemayor apply',
+    cmd: 'filemayor apply --plan PLAN_ID',
     desc: 'Execute. Journaled per move.',
   },
   {
     n: '05',
     label: 'undo',
-    cmd: 'filemayor undo --all',
-    desc: 'Reverse the session at any time.',
+    cmd: 'filemayor undo --session SESSION_ID',
+    desc: 'Check the session ID before restoring.',
   },
 ];
 
@@ -57,6 +58,7 @@ export default function SkillPage() {
   return (
     <>
       <Nav />
+      <PausedNotice what="The FileMayor skill" />
       <main id="main">
         <section className="section-divider section-pad">
           <div className="container-prose">
@@ -72,7 +74,7 @@ export default function SkillPage() {
               commands in the right order, with the safety rails intact.
             </p>
             <p className="mt-4 max-w-2xl font-mono text-[12px] uppercase tracking-[0.14em] text-text-3">
-              Files stay on your machine · the LLM only orchestrates · moves journaled for undo
+              Examples target the 4.3.3 candidate · Your assistant receives tool output
             </p>
           </div>
         </section>
@@ -196,26 +198,7 @@ rm -rf /tmp/fm-skill`}
               The LLM orchestrates. The CLI executes. Your files stay local.
             </h2>
             <p className="mt-6 text-[16px] leading-relaxed text-text-2">
-              Your assistant's role is the conductor — it picks which command to run, parses
-              the JSON output, asks you to confirm. The actual file work happens inside the{' '}
-              <Link href="/docs/security" className="text-accent">
-                Chevza Doctrine
-              </Link>{' '}
-              on your machine. AI metadata-only calls only fire when you explicitly use a
-              command that involves them (<code className="font-mono text-[14px]">explain</code>,{' '}
-              <code className="font-mono text-[14px]">cure</code>); the rest of the verbs
-              run locally.
-            </p>
-            <p className="mt-4 text-[16px] leading-relaxed text-text-2">
-              Disable all AI with{' '}
-              <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13.5px]">
-                FILEMAYOR_AI=off
-              </code>
-              . The skill still works — your assistant just falls back to{' '}
-              <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[13.5px]">
-                organize
-              </code>{' '}
-              and the deterministic verbs.
+              Your assistant sees command output and may send it to a model provider. Check every proposed move before approving it. Set FILEMAYOR_AI=off in the 4.3.3 candidate to disable built-in AI. The external assistant still controls its own requests.
             </p>
           </div>
         </section>

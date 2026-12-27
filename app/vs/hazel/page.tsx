@@ -62,12 +62,12 @@ const matrix = [
   { row: 'Pricing', fm: 'Free', hz: '$42 one-time' },
   { row: 'Interaction model', fm: 'Describe intent → AI plans → approve → apply → undo', hz: 'Write IF/THEN rules per folder' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', hz: '✗' },
-  { row: 'Rollback', fm: '✓ Session journal · undo --all', hz: '✗ No native undo for batched moves' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --session SESSION_ID', hz: '✗ No native undo for batched moves' },
   { row: 'Watch mode', fm: '✓ Yes — free', hz: '✓ Yes — core feature' },
   { row: 'AppleScript integration', fm: '✗', hz: '✓ Yes — full macOS automation' },
   { row: 'CLI access', fm: '✓ 15 commands, --json on many', hz: 'Shell scripts via rules only' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', hz: '✗' },
-  { row: 'Telemetry', fm: '✓ None', hz: '✓ None' },
+  { row: 'Telemetry', fm: 'CLI usage ping · opt out available', hz: '✓ None' },
   { row: 'Best for', fm: 'AI-planned ops on any OS, with safety + rollback', hz: 'Mac power users who want precise explicit rules' },
 ];
 

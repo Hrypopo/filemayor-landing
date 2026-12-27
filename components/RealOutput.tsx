@@ -1,244 +1,142 @@
 'use client';
 
-import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import Link from 'next/link';
 
-interface Step {
-  num: string;
-  verb: string;
-  cmd: string;
-  caption: string;
-  body: ReactNode;
-}
-
-const easeOut = [0.16, 1, 0.3, 1] as const;
-
-const Row = ({
-  k,
-  v,
-  color = 'text-text-3',
-}: {
-  k: string;
-  v: string;
-  color?: string;
-}) => (
-  <div className="flex justify-between">
-    <span className={color}>{k}</span>
-    <span className="text-text-3">{v}</span>
-  </div>
-);
-
-const Sep = () => (
-  <div className="text-text-3" aria-hidden>
-    ────────────────────────────────────────────
-  </div>
-);
-
-const steps: Step[] = [
+const workflows = [
   {
-    num: '01',
-    verb: 'scan',
-    cmd: 'filemayor scan ~/Downloads',
-    caption:
-      'Read the directory. No moves yet — no permission prompts beyond reading. The CLI takes 1.4 seconds on 1,248 files.',
-    body: (
-      <>
-        <div className="text-text-2">Scanned 1,248 files (4.2 GB) in 1.4s</div>
-        <Sep />
-        <Row k="Images" v="482 files · 1.2 GB" color="text-[#60a5fa]" />
-        <Row k="Videos" v="12 files · 2.1 GB" color="text-[#f472b6]" />
-        <Row k="Documents" v="634 files · 0.8 GB" color="text-[#fbbf24]" />
-        <Row k="Archives" v="18 files · 0.1 GB" color="text-[#a78bfa]" />
-        <Row k="Code" v="102 files · 18 MB" color="text-[#34d399]" />
-        <Sep />
-        <div className="text-warn">1,242 duplicates · 11.2 GB potentially recoverable</div>
-      </>
-    ),
+    name: 'Command line',
+    short: 'CLI',
+    href: '/docs/cli',
+    link: 'Read the CLI guide',
+    description:
+      'See the proposed destination for each file. The command line also supports JSON output for scripts.',
+    command: 'filemayor organize ./Downloads --dry-run',
+    rows: [
+      ['Boarding pass.pdf', 'Documents'],
+      ['Cape Town.jpg', 'Images'],
+      ['Trip clips.zip', 'Archives'],
+      ['Voice note.mp3', 'Audio'],
+    ],
+    summary: '4 proposed moves · 0 files moved',
   },
   {
-    num: '02',
-    verb: 'explain',
-    cmd: 'filemayor explain ~/Downloads',
-    caption:
-      'Diagnose the actual problem. A 0–100 health score plus a plain-English issue list. Still no moves.',
-    body: (
-      <>
-        <div className="text-accent">FILEMAYOR DIAGNOSIS</div>
-        <div className="text-text-2">
-          Health: <span className="text-warn">22/100</span> (POOR)
-        </div>
-        <Sep />
-        <div className="text-text-2">Issues</div>
-        <div className="pl-2">
-          <div>• 63 screenshots clogging the root level</div>
-          <div>• 14 duplicate installers (.exe, .dmg) — 1.7 GB</div>
-          <div>• 27 archive files older than 12 months</div>
-          <div>• 8 stale browser downloads (.crdownload)</div>
-        </div>
-        <div className="pt-1 text-ok">→ filemayor cure ~/Downloads</div>
-      </>
-    ),
+    name: 'PARA planning',
+    short: 'PARA',
+    href: '/para',
+    link: 'Explore the PARA method',
+    description:
+      'Group files by how you use them. These four recent downloads land in Projects. Older files may go into Archives.',
+    command: 'filemayor para ./Downloads',
+    rows: [
+      ['Projects', '4'],
+      ['Areas', '0'],
+      ['Resources', '0'],
+      ['Archives', '0'],
+    ],
+    summary: '4 files · local plan ready for review',
   },
   {
-    num: '03',
-    verb: 'cure',
-    cmd: 'filemayor cure ~/Downloads --prompt "organize by type"',
-    caption:
-      'Plan, do not act. The AI proposes specific moves with rationale. Nothing happens to your filesystem until you type the next verb.',
-    body: (
-      <>
-        <div className="text-accent">CURATIVE PLAN</div>
-        <div className="text-text-3">AI planner · 0.8s · metadata only, no file contents read</div>
-        <Sep />
-        <div className="text-text-2">Strategy</div>
-        <div className="pl-2">
-          <div>→ Move 63 screenshots → ~/Downloads/Screenshots</div>
-          <div>→ Consolidate installers → ~/Downloads/Software</div>
-          <div>→ Archive .zip &gt; 12mo → ~/Archive/2024</div>
-          <div>→ Trash 8 .crdownload artifacts</div>
-        </div>
-        <Sep />
-        <div className="text-text-2">Plan covers 112 files · ETA 3.1s</div>
-        <div className="pt-1 text-ok">→ filemayor apply</div>
-      </>
-    ),
-  },
-  {
-    num: '04',
-    verb: 'apply',
-    cmd: 'filemayor apply',
-    caption:
-      'Execute with a journal. Moves are written to a session journal in your workspace so they can usually be undone. Safety checks sit between the plan and your filesystem.',
-    body: (
-      <>
-        <Row k="[1/4] Screenshots" v="63 moved   ✓" color="text-ok" />
-        <Row k="[2/4] Software" v="14 moved   ✓" color="text-ok" />
-        <Row k="[3/4] Archive" v="27 moved   ✓" color="text-ok" />
-        <Row k="[4/4] Trash" v="8 removed  ✓" color="text-ok" />
-        <Sep />
-        <div className="text-text-2">Cure applied · 112 files · 3.1s</div>
-        <div className="text-text-3">journaled at .filemayor/journal/2026-04-26-1442.json</div>
-      </>
-    ),
-  },
-  {
-    num: '05',
-    verb: 'undo',
-    cmd: 'filemayor undo --all',
-    caption:
-      'Change your mind. One command reverses the whole session. The journal is the safety net — you can explore aggressively without losing data.',
-    body: (
-      <>
-        <div className="text-text-2">Reverting 112 operations from session 2026-04-26-1442</div>
-        <Sep />
-        <Row k="[1/4] Trash" v="8 restored ✓" color="text-ok" />
-        <Row k="[2/4] Archive" v="27 restored ✓" color="text-ok" />
-        <Row k="[3/4] Software" v="14 restored ✓" color="text-ok" />
-        <Row k="[4/4] Screenshots" v="63 restored ✓" color="text-ok" />
-        <Sep />
-        <div className="text-text-2">Session reverted · 112 files restored</div>
-        <div className="text-text-3">journal sealed · downloads back to original state</div>
-      </>
-    ),
+    name: 'AI assistants',
+    short: 'MCP',
+    href: '/mcp',
+    link: 'Explore MCP tools',
+    description:
+      'An assistant can use the MCP scan tool to list files in a chosen folder. Your assistant receives the tool results.',
+    command: 'filemayor_scan({ path: "/demo/Downloads" })',
+    rows: [
+      ['Boarding pass.pdf', 'PDF'],
+      ['Cape Town.jpg', 'JPG'],
+      ['Trip clips.zip', 'ZIP'],
+      ['Voice note.mp3', 'MP3'],
+    ],
+    summary: '4 files · read-only inventory',
   },
 ];
 
-const verbs = ['scan', 'explain', 'cure', 'apply', 'undo'];
-
 export function RealOutput() {
+  const [index, setIndex] = useState(0);
+  const active = workflows[index];
   return (
-    <section
-      id="run"
-      className="section-divider section-pad"
-      aria-labelledby="run-heading"
-    >
-      <div className="container-prose">
-        <div className="section-label">What happens when you run it?</div>
-        <h2 id="run-heading" className="h-display text-[clamp(36px,5vw,56px)]">
-          Five verbs. Example output.
-        </h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-text-2 md:text-lg">
-          The examples below are illustrative — they show the shape of what FileMayor prints, in the
-          order you would type the commands. Your numbers will differ.
-        </p>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-80px' }}
-          variants={{
-            visible: { transition: { staggerChildren: 0.12 } },
-            hidden: {},
-          }}
-          className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[15px] text-text-3"
-          aria-label="Verb chain: scan, explain, cure, apply, undo"
-        >
-          {verbs.map((v, i) => (
-            <span key={v} className="flex items-center gap-3">
-              <motion.span
-                variants={{
-                  hidden: { opacity: 0, y: 8 },
-                  visible: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.5, ease: easeOut }}
-                className="text-accent"
+    <section id="cli" aria-labelledby="workflows-heading" className="section-divider bg-surface-2/50">
+      <div className="container-prose grid items-center gap-9 py-14 md:py-20 lg:grid-cols-2 lg:gap-14">
+        <div className="max-w-lg">
+          <h2 id="workflows-heading" className="h-display text-[clamp(32px,3.6vw,48px)]">
+            One folder, three ways.
+          </h2>
+          <div
+            role="group"
+            aria-label="Example workflow"
+            className="mt-7 flex gap-6 border-b border-border-strong"
+          >
+            {workflows.map(({ name, short }, i) => (
+              <button
+                type="button"
+                key={short}
+                aria-pressed={i === index}
+                onClick={() => setIndex(i)}
+                aria-controls="sample-output"
+                className="-mb-px border-b-2 border-transparent pb-3 text-sm font-medium text-text-2 hover:text-text aria-pressed:border-accent aria-pressed:text-accent"
               >
-                {v}
-              </motion.span>
-              {i < verbs.length - 1 && (
-                <motion.span
-                  aria-hidden
-                  variants={{
-                    hidden: { opacity: 0 },
-                    visible: { opacity: 1 },
-                  }}
-                  transition={{ duration: 0.5, ease: easeOut }}
-                  className="text-text-3"
-                >
-                  →
-                </motion.span>
-              )}
-            </span>
-          ))}
-        </motion.div>
-
-        <ol className="mt-12 space-y-5">
-          {steps.map((s) => (
-            <motion.li
-              key={s.num}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.6, ease: easeOut }}
-              className="overflow-hidden rounded-2xl border border-border bg-surface"
+                <span className="hidden sm:inline">{name}</span>
+                <span className="sm:hidden">{short}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-5 max-w-md leading-relaxed text-text-2 sm:min-h-[78px]">{active.description}</p>
+          <Link
+            className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+            href={active.href}
+          >
+            {active.link} <span aria-hidden>→</span>
+          </Link>
+        </div>
+        <div
+          id="sample-output"
+          className="term-block overflow-hidden rounded-2xl border border-white/10 font-mono text-[12px] shadow-xl shadow-black/10 sm:text-[13px]"
+        >
+          <div className="flex items-center gap-3 border-b border-white/10 bg-white/[0.04] px-5 py-3 text-[11px] text-text-2">
+            <svg
+              aria-hidden
+              viewBox="0 0 20 20"
+              width="17"
+              height="17"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              fill="none"
             >
-              <header className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border px-6 py-4 md:px-7 md:py-5">
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-text-3">
-                    {s.num}
-                  </span>
-                  <span className="font-display text-[24px] font-normal tracking-tight text-text">
-                    {s.verb}
-                  </span>
-                </div>
-                <span className="font-mono text-[12px] text-text-2">{s.cmd}</span>
-              </header>
-
-              <div className="term-block space-y-1 p-6 font-mono text-[13px] leading-relaxed text-text-2 md:px-7">
-                <div className="text-ok">$ {s.cmd}</div>
-                <div className="space-y-1 pt-1">{s.body}</div>
-              </div>
-
-              <p className="border-t border-border px-6 py-5 text-[14px] leading-relaxed text-text-2 md:px-7">
-                {s.caption}
-              </p>
-            </motion.li>
-          ))}
-        </ol>
-
-        <p className="mt-10 max-w-2xl text-[14px] text-text-3">
-          The same five verbs are available in the desktop app.
-        </p>
+              <path d="m3 4 6 6-6 6m8 0h6" />
+            </svg>
+            Sample output · unreleased build
+          </div>
+          <div aria-live="polite" className="p-5 sm:p-7">
+            <div key={active.short} className="workflow-result">
+              <code className="block break-words leading-relaxed text-accent">
+                <span aria-hidden className="mr-2 text-white/60">
+                  {index === 2 ? '›' : '$'}
+                </span>
+                {active.command}
+              </code>
+              <ul className="my-5 space-y-2.5">
+                {active.rows.map(([label, value], i) => (
+                  <li className="flex items-center gap-3 text-text-2" key={label}>
+                    {index === 1 && (
+                      <span
+                        aria-hidden
+                        className="size-2 rounded-sm"
+                        style={{ backgroundColor: ['#38bdf8', '#f59e0b', '#34d399', '#a78bfa'][i] }}
+                      />
+                    )}
+                    {label}
+                    <span className="flex-1 border-b border-dotted border-white/20" />
+                    <span className="text-text">{value}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="border-t border-white/10 pt-4 text-emerald-300">{active.summary}</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -63,7 +63,7 @@ const matrix = [
   { row: 'Primary function', fm: 'Filesystem diagnosis + AI-planned organisation + rollback', gp: 'Disk space visualisation (treemap)' },
   { row: 'Takes action', fm: '✓ Move, rename, delete, organise', gp: '✗ Visualise only' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', gp: '✗' },
-  { row: 'Rollback', fm: '✓ Session journal · undo --all', gp: 'N/A — no actions taken' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --session SESSION_ID', gp: 'N/A — no actions taken' },
   { row: 'Duplicate detection', fm: '✓ Content-hash deduplication', gp: '✗' },
   { row: 'CLI access', fm: '✓ 15 commands, --json on many', gp: '✗' },
   { row: 'Disk visualisation', fm: 'Text diagnosis (size, age, duplicates)', gp: '✓ Interactive treemap' },
@@ -181,7 +181,7 @@ export default function VsGrandPerspective() {
               old files, flatten unnecessary nesting), and applies the plan only after
               you approve it. Every single move is logged. If you change your mind,{' '}
               <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">
-                filemayor undo --all
+                filemayor undo --session SESSION_ID
               </code>{' '}
               reverses the session completely.
             </p>
@@ -249,7 +249,7 @@ export default function VsGrandPerspective() {
 
   Apply? [y/N] y
 
-  ✓ 2,091 operations journaled. Run \`filemayor undo --all\` to reverse.`}</code>
+  Example · 2,091 operations journaled. Run \`filemayor undo --session SESSION_ID\` to reverse.`}</code>
             </pre>
           </div>
         </section>

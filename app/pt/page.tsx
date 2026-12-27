@@ -27,9 +27,9 @@ const features = [
     cmd: 'filemayor cure ~/Downloads',
   },
   {
-    title: 'Desfazer com diário',
-    body: 'As operações são registradas em um diário. Um único comando é projetado para desfazer uma sessão. No beta, o desfazer não é garantido.',
-    cmd: 'filemayor undo --all',
+    title: "Desfazer uma sessão",
+    body: "Confira o identificador da sessão antes de restaurar arquivos. Mantenha um backup.",
+    cmd: 'filemayor undo --session SESSION_ID',
   },
   {
     title: 'Servidor MCP integrado',
@@ -41,15 +41,15 @@ const features = [
 const faqs = [
   {
     q: 'O FileMayor envia meus arquivos para a nuvem?',
-    a: 'Não. O motor roda inteiramente na sua máquina. Somente metadados (nomes, tamanhos, caminhos) são enviados ao provedor de IA quando você usa os comandos de IA. O conteúdo dos arquivos só é enviado se você ativar “Ler dentro dos documentos”. A CLI também envia um ping anônimo de versão (pode ser desativado).',
+    a: "A análise local funciona sem IA. A IA na nuvem recebe instruções e metadados. A classificação por SOP pode incluir trechos de arquivos.",
   },
   {
     q: 'E se eu mudar de ideia depois de organizar?',
-    a: 'Digite `filemayor undo --all`. As movimentações são registradas num diário write-ahead, o que normalmente permite desfazê-las. No beta, o desfazer não é garantido.',
+    a: "Use filemayor undo --list e depois filemayor undo --session ID. Arquivos ausentes ou alterados podem impedir a recuperação.",
   },
   {
     q: 'É realmente gratuito?',
-    a: 'Sim, completamente. Todos os recursos estão incluídos sem assinatura nem conta obrigatória. FileMayor é gratuito no Mac, Windows e Linux.',
+    a: "A versão gratuita inclui organização local. A IA hospedada tem limites de uso.",
   },
   {
     q: 'Funciona com o Claude em português?',

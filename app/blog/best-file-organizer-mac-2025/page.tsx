@@ -78,7 +78,7 @@ export default function Post() {
       <P>
         FileMayor scans a directory, explains what it found in plain language, proposes a
         structured plan (sort, deduplicate, archive, flatten), and applies it only after you
-        approve — with operations journaled so <Code>undo --all</Code> is designed to reverse the
+        approve — with operations journaled so <Code>undo --session SESSION_ID</Code> is designed to reverse the
         session. It detects duplicates by content hash, runs on macOS, Windows, and Linux, and
         exposes a full CLI and an MCP server so AI assistants can drive it. Completely free —
         every feature included, no subscription.

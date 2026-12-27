@@ -22,7 +22,7 @@ const schema = {
 
 const rows = [
   { label: 'Bulk reorganisation', fm: 'AI plans and executes hundreds of moves', finder: 'Manual drag and drop only' },
-  { label: 'Undo a session', fm: 'filemayor undo --all — entire session reversed', finder: 'Cmd+Z — one move at a time, session-scoped' },
+  { label: 'Undo a session', fm: 'filemayor undo --session SESSION_ID — entire session reversed', finder: 'Cmd+Z — one move at a time, session-scoped' },
   { label: 'Find duplicates', fm: 'Built-in deduplication with preview', finder: 'Not supported' },
   { label: 'Natural language commands', fm: '"Archive everything older than 6 months"', finder: 'Not supported' },
   { label: 'Diagnose a messy folder', fm: 'AI analysis with a plain-English summary', finder: 'Not supported' },

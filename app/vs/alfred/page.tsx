@@ -55,7 +55,7 @@ const matrix = [
   { row: 'Primary function', fm: 'Filesystem organisation, bulk ops, AI planning', al: 'App launcher, search, clipboard, custom workflows' },
   { row: 'Bulk file organisation', fm: '✓ Thousands of files, AI-curated', al: '△ Workflow scripts only, no planning engine' },
   { row: 'AI planning', fm: '✓ Curative Triad — explain → cure → apply', al: '✗' },
-  { row: 'Rollback', fm: '✓ Session journal · undo --all', al: '✗' },
+  { row: 'Rollback', fm: '✓ Session journal · undo --session SESSION_ID', al: '✗' },
   { row: 'App launching / search', fm: '✗ Filesystem command bar only', al: '✓ Core feature' },
   { row: 'CLI access', fm: '✓ 15 commands, --json on many', al: 'Via workflows / shell scripts' },
   { row: 'MCP / AI tool integration', fm: '✓ Claude Desktop, Cursor, Zed', al: '✗' },
@@ -166,7 +166,7 @@ export default function VsAlfred() {
             <p className="mt-4 text-[16.5px] leading-relaxed text-text-2">
               FileMayor scans the whole tree, explains what it found, proposes a structured
               cure, and applies it in one journaled session that{' '}
-              <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">undo --all</code>{' '}
+              <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">undo --session SESSION_ID</code>{' '}
               can reverse completely.
             </p>
           </div>
@@ -216,7 +216,7 @@ export default function VsAlfred() {
 
   Apply? [y/N] y
 
-  ✓ 3,847 operations journaled. Run \`filemayor undo --all\` to reverse.`}</code>
+  Example · 3,847 operations journaled. Run \`filemayor undo --session SESSION_ID\` to reverse.`}</code>
             </pre>
           </div>
         </section>

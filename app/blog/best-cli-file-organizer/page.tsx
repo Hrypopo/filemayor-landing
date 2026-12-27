@@ -122,7 +122,7 @@ export default function Post() {
           FileMayor takes a different approach: instead of rules you write, it generates a
           plan from your intent. You run <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor cure ~/Downloads --prompt &quot;sort by type, archive anything older than 6 months&quot;</code>,
           and it returns a structured plan. Nothing moves until you approve it. When you
-          apply, operations are journaled and <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --all</code> is designed to reverse
+          apply, operations are journaled and <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-[14px]">filemayor undo --session SESSION_ID</code> is designed to reverse
           the session.
         </P>
         <P>

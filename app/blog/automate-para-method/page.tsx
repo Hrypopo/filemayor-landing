@@ -57,7 +57,7 @@ const howToSchema = {
       '@type': 'HowToStep',
       position: 3,
       name: 'Review and apply',
-      text: 'Run "filemayor apply" to execute the plan. Moves are journaled for undo, and active code or project folders move intact.',
+      text: 'Run "filemayor apply --plan PLAN_ID" to execute the plan. Moves are journaled for undo, and active code or project folders move intact.',
     },
     {
       '@type': 'HowToStep',
@@ -194,7 +194,7 @@ export default function Post() {
   ✓ Scaffolded PARA folders: Projects, Areas, Resources, Archives
     8 item(s) created (folders + READMEs)
 
-  Next:  filemayor para .   then  filemayor apply`}</Pre>
+  Next:  filemayor para .   then  filemayor apply --plan PLAN_ID`}</Pre>
 
         <H3>2. Sort by actionability — and see why</H3>
         <P>
@@ -212,7 +212,7 @@ export default function Post() {
   old-receipts.zip      →  Archives/             (not modified in 19 months)
   swipe-file.pdf        →  Resources/reference/  (matched "reference")
 
-  Review the plan, then run 'filemayor apply' to execute (journaled for undo).`}</Pre>
+  Review the plan, then run 'filemayor apply --plan PLAN_ID' to execute (journaled for undo).`}</Pre>
         <P>
           The logic is intent-first: if you already filed something under{' '}
           <Code>finances/</Code> or <Code>templates/</Code>, FileMayor honors that meaning instead
@@ -223,7 +223,7 @@ export default function Post() {
         </P>
 
         <H3>3. Apply, with an undo</H3>
-        <Pre>{`$ filemayor apply
+        <Pre>{`$ filemayor apply --plan PLAN_ID
   ✓ Applied! 84 files moved, journaled.
 
 $ filemayor undo        # changed your mind? reverse the whole session`}</Pre>

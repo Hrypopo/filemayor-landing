@@ -52,32 +52,9 @@ In the meantime, this SKILL.md works in any agent that supports system
 prompts: paste its contents into the agent's system prompt or
 "instructions" field, ensure the agent has a shell tool, and you're done.
 
-## What the skill does
+## Use the skill
 
-It teaches the LLM:
-
-- The Curative Triad workflow: `scan → explain → cure → apply → undo`
-- How to verify FileMayor is installed before doing anything
-- Five non-negotiable safety rails (e.g. always show the plan before
-  applying, never operate on system directories)
-- How to interpret exit codes
-- What to surface to the user vs. what to elide
-
-It is intentionally short. The full architecture details live at
-<https://filemayor.com/docs/security> for users who want the long form.
-
-## Safety guarantees — model-independent enforcement
-
-The CLI itself enforces the Doctrine regardless of what the LLM does:
-
-- The Jailer refuses system paths. The Guardrail refuses destructive
-  batches. The Architect rejects domain-scattering plans. These run
-  inside the binary, so an LLM cannot disable them via prompt input.
-- An LLM CAN choose not to call the tool, or mis-specify inputs and
-  surface a refusal. It cannot turn the safety architecture off.
-- Every move is journaled. `filemayor undo --all` is always available.
-- Files never leave the machine. The AI calls (Gemini 2.0 Flash) only
-  receive metadata. Disable AI entirely with `FILEMAYOR_AI=off` env var.
+Read [SKILL.md](SKILL.md) for the 4.3.3 candidate workflow. Earlier builds have different write defaults. Start with inventory, show the user the proposed paths and confirm the plan ID before applying. Journal recovery depends on files still being present. AI and connected clients can receive metadata and SOP text.
 
 ## Updating
 
