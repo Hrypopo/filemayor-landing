@@ -6,7 +6,7 @@ export const site = {
   version: '4.3.2',
   tagline: 'Your folders, on command.',
   description:
-    'FileMayor v4 — a command bar for your filesystem. Diagnose folders, plan moves, apply with rollback. Optional AI planning on Mac, Windows, and Linux.',
+    'Explore a sample folder, see proposed moves and get notified when downloads reopen for Mac, Windows and Linux.',
   npm: 'https://www.npmjs.com/package/filemayor',
   github: {
     org: 'Hrypopo',
@@ -29,7 +29,7 @@ export const site = {
     discord: '',
     producthunt: '',
   },
-  hook: 'Review proposed moves and use the local journal to undo a session.',
+  hook: 'Beta downloads are paused while we test previews and undo.',
 } as const;
 
 export type Site = typeof site;

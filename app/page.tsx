@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
-import { Hero } from '@/components/Hero';
-import { HeroProof } from '@/components/HeroProof';
 import { RealOutput } from '@/components/RealOutput';
+import { Hero } from '@/components/Hero';
 import { FAQ, faqItems } from '@/components/FAQ';
 import { Footer } from '@/components/Footer';
 import { site } from '@/lib/site';
@@ -17,10 +16,9 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Nav />
+      <Nav home />
       <main id="main">
         <Hero />
-        <HeroProof />
         <RealOutput />
         <FAQ />
       </main>

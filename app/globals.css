@@ -226,3 +226,11 @@
     color: rgb(var(--text));
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal-output {
+    from { opacity: 0.4; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .workflow-result { animation: reveal-output 280ms ease-out both; }
+}

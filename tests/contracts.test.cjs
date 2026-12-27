@@ -79,3 +79,21 @@ test('primary product pages avoid blanket safety claims and broad undo instructi
     assert.doesNotMatch(source,/undo --all|free forever|25k\+|runtime vulns|files never leave|100% reversible|84 moves applied/i,file);
   }
 });
+
+test('homepage uses a sample folder, links to advanced workflows and offers one notification form', () => {
+  const read = file => fs.readFileSync(path.resolve(__dirname, '..', file + '.tsx'), 'utf8');
+  const page = read('app/page');
+  assert.match(page, /<RealOutput/);
+  const hero = read('components/Hero');
+  assert.equal(hero.match(/<EmailCapture/g)?.length, 1);
+  const demo = read('components/HeroDemo');
+  assert.doesNotMatch(demo, /fetch\(|showDirectoryPicker|showOpenFilePicker|webkitdirectory/);
+  for (const file of ['Boarding pass.pdf', 'Cape Town.jpg', 'Trip clips.zip', 'Voice note.mp3']) {
+    assert.ok(demo.includes(file));
+  }
+  const samples = read('components/RealOutput');
+  for (const href of ['/docs/cli', '/para', '/mcp']) assert.ok(samples.includes(href));
+  assert.match(samples, /unreleased build/i);
+  assert.doesNotMatch(samples, /--yes\b|--apply\b/);
+  assert.doesNotMatch(read('components/Nav'), />\s*Download\b/);
+});
